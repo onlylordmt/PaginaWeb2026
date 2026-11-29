@@ -223,6 +223,28 @@
 				background: #fff;
 			}
 
+			.payment-qr-wrap code {
+				overflow-wrap: anywhere;
+			}
+
+			.payment-copy-row {
+				display: flex;
+				justify-content: flex-end;
+				align-items: center;
+				gap: 0.75em;
+				flex-wrap: wrap;
+				margin: 0.5em 0 1em;
+			}
+
+			.payment-copy-row .button {
+				margin-bottom: 0;
+			}
+
+			.payment-copy-status {
+				margin: 0;
+				font-size: 0.85em;
+			}
+
 			.manual-payment-summary {
 				background: rgba(0, 242, 254, 0.04);
 				border: solid 1px rgba(0, 242, 254, 0.2);
@@ -461,10 +483,32 @@
                                             <div class="field"><label for="cart-payment-method">Método de pago</label><div class="input-icon-wrapper"><select id="cart-payment-method"><option value="" selected disabled>Elige un método de pago</option><option value="airtm">AIRTM</option><option value="takenos">TAKENOS</option><option value="usdt">USDT</option><option value="bolivia">QR Bolivia</option></select><i class="fas fa-credit-card" aria-hidden="true"></i></div></div>
                                             <a id="bolivia-zero-fee" class="bolivia-payment-highlight" href="#payment-qr-bolivia" style="display:none;">PAGA CON QR sin Comisiones</a>
                                             <div id="payment-method-panel" aria-live="polite">
-                                                <div id="payment-qr-airtm" class="payment-qr-wrap" style="display:none;"><p class="payment-qr-label">QR de AIRTM</p><p class="payment-recipient-id"><strong>Nombre de usuario AIRTM:</strong> <span id="payment-recipient-airtm-value">Por confirmar</span></p><img class="payment-qr-image" src="assets/images/home/Tutoriales/QRairtm.jpeg" alt="Código QR de AIRTM" /></div>
-                                                <div id="payment-qr-takenos" class="payment-qr-wrap" style="display:none;"><p class="payment-qr-label">QR de TAKENOS</p><p class="payment-recipient-id"><strong>Nombre de usuario TAKENOS:</strong> <span id="payment-recipient-takenos-value">Por confirmar</span></p><img class="payment-qr-image" src="assets/images/home/Tutoriales/QRtakenos.jpeg" alt="Código QR de TAKENOS" /></div>
-                                                <div id="payment-qr-usdt" class="payment-qr-wrap" style="display:none;"><p class="payment-qr-label">USDT · BSC (BEP20)</p><img class="payment-qr-image" src="assets/images/home/Tutoriales/USDT.jpg" alt="Código QR de USDT" /><p><strong>Red:</strong> BSC (BEP20)</p><p><strong>Dirección:</strong><br><code>0xecb0de956966ccf7414673c2702550f2220e6523</code></p></div>
-                                                <div id="payment-qr-bolivia" class="payment-qr-wrap" style="display:none;"><p class="payment-qr-label">QR Bolivia · Sin comisiones</p><img class="payment-qr-image" src="assets/images/home/Tutoriales/QRbolivia.jpeg" alt="QR Bolivia" /></div>
+                                                <div id="payment-qr-airtm" class="payment-qr-wrap" style="display:none;">
+                                                    <p class="payment-qr-label">QR de AIRTM</p>
+                                                    <p class="payment-recipient-id">NOMBRE DE USUARIO: ONLYLORDMT</p>
+                                                    <img class="payment-qr-image" src="assets/images/home/QR/QRairtm.jpeg" alt="Código QR de AIRTM" />
+                                                </div>
+                                                <div id="payment-qr-takenos" class="payment-qr-wrap" style="display:none;">
+                                                    <p class="payment-qr-label">QR de TAKENOS</p>
+                                                    <p class="payment-recipient-id">NOMBRE DE USUARIO: ONLYLORD</p>
+                                                    <img class="payment-qr-image" src="assets/images/home/QR/QRtakenos.jpeg" alt="Código QR de TAKENOS" />
+                                                </div>
+                                                <div id="payment-qr-usdt" class="payment-qr-wrap" style="display:none;">
+                                                    <p class="payment-qr-label">Pago en USDT</p>
+                                                    <p><strong>Moneda:</strong> USDT (Tether)</p>
+                                                    <p><strong>Red / Blockchain:</strong> BSC (BEP20)</p>
+                                                    <p><strong>Dirección de billetera (Wallet Address):</strong><br><code id="payment-usdt-address">0xecb0de956966ccf7414673c2702550f2220e6523</code></p>
+                                                    <div class="payment-copy-row">
+                                                        <p id="payment-usdt-copy-status" class="payment-copy-status" aria-live="polite"></p>
+                                                        <button type="button" id="payment-usdt-copy" class="button small"><i class="fas fa-copy" aria-hidden="true"></i> Copiar código</button>
+                                                    </div>
+                                                    <img class="payment-qr-image" src="assets/images/home/QR/USDT.jpg" alt="Código QR de USDT" />
+                                                </div>
+                                                <div id="payment-qr-bolivia" class="payment-qr-wrap" style="display:none;">
+                                                    <p class="payment-qr-label">QR Bolivia · Sin comisiones</p>
+                                                    <p>Escanea el codigo QR y envianos tu comprobante por WhatsApp</p>
+                                                    <img class="payment-qr-image" src="assets/images/home/QR/QRbolivia.jpeg" alt="QR Bolivia" />
+                                                </div>
                                             </div>
                                             <p class="payment-proof-note"><strong>Manda tu comprobante de pago al WhatsApp</strong></p>
                                             <form id="form-checkout-pass" novalidate>

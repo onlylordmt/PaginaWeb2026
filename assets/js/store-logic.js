@@ -466,6 +466,9 @@ function actualizarResumenSolicitudManual() {
     if (gumroadPanel) gumroadPanel.style.display = opcion === "gumroad" ? "block" : "none";
     if (otherPanel) otherPanel.style.display = opcion === "other" ? "block" : "none";
 
+    const paymentMethodPanel = document.getElementById("payment-method-panel");
+    if (paymentMethodPanel) paymentMethodPanel.style.display = opcion === "other" && Boolean(metodo) ? "block" : "none";
+
     const qrIds = ["airtm", "takenos", "usdt", "bolivia"];
     qrIds.forEach(id => {
         const qr = document.getElementById(`payment-qr-${id}`);
@@ -494,6 +497,47 @@ function actualizarResumenSolicitudManual() {
     setText("manual-summary-subtotal", formatearPrecioCheckout(totales.subtotal));
     setText("manual-summary-discount", `-${formatearPrecioCheckout(totales.descuento)} (20%)`);
     setText("manual-summary-total", formatearPrecioCheckout(totales.total));
+}
+
+async function copiarDireccionUsdtAlPortapapeles() {
+    const direccion = document.getElementById("payment-usdt-address");
+    const estado = document.getElementById("payment-usdt-copy-status");
+    if (!direccion || !estado) return;
+
+    let errorPortapapeles;
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(direccion.textContent.trim());
+                estado.textContent = "Código copiado al portapapeles.";
+                return;
+            } catch (error) {
+                errorPortapapeles = error;
+            }
+        }
+
+        const campoTemporal = document.createElement("textarea");
+        campoTemporal.value = direccion.textContent.trim();
+        campoTemporal.setAttribute("readonly", "");
+        campoTemporal.style.position = "fixed";
+        campoTemporal.style.opacity = "0";
+        document.body.appendChild(campoTemporal);
+        let copiado;
+        try {
+            campoTemporal.select();
+            copiado = document.execCommand("copy");
+        } finally {
+            campoTemporal.remove();
+        }
+        if (!copiado) {
+            if (errorPortapapeles) console.error("La API del portapapeles no pudo copiar la dirección.", errorPortapapeles);
+            throw new Error("El navegador no pudo copiar la dirección.");
+        }
+        estado.textContent = "Código copiado al portapapeles.";
+    } catch (error) {
+        estado.textContent = "No se pudo copiar. Selecciona y copia la dirección manualmente.";
+        console.error("No se pudo copiar la dirección USDT.", error);
+    }
 }
 
 function renderizarOpcionesPagoGumroad(carrito) {
@@ -527,6 +571,42 @@ function renderizarPaginaCarrito() {
 
     if (!contenedorLista) return;
     contenedorLista.innerHTML = "";
+
+    document.querySelectorAll('input[name="payment-option"]').forEach(radio => {
+        if (!radio.dataset.configurado) {
+            radio.addEventListener("change", actualizarResumenSolicitudManual);
+            radio.dataset.configurado = "true";
+        }
+    });
+
+    const formCheckout = document.getElementById("form-checkout-pass");
+    if (formCheckout && !formCheckout.dataset.checkoutConfigurado) {
+        formCheckout.addEventListener("submit", (e) => {
+            e.preventDefault();
+            despacharCarritoAWhatsApp();
+        });
+        formCheckout.dataset.checkoutConfigurado = "true";
+    }
+
+    const selectorMetodo = document.getElementById("cart-payment-method");
+    if (selectorMetodo && !selectorMetodo.dataset.configurado) {
+        selectorMetodo.addEventListener("change", actualizarResumenSolicitudManual);
+        selectorMetodo.dataset.configurado = "true";
+    }
+    const botonCopiarUsdt = document.getElementById("payment-usdt-copy");
+    if (botonCopiarUsdt && !botonCopiarUsdt.dataset.configurado) {
+        botonCopiarUsdt.addEventListener("click", copiarDireccionUsdtAlPortapapeles);
+        botonCopiarUsdt.dataset.configurado = "true";
+    }
+    const boliviaLink = document.getElementById("bolivia-zero-fee");
+    if (boliviaLink && !boliviaLink.dataset.configurado) {
+        boliviaLink.addEventListener("click", () => {
+            const selector = document.getElementById("cart-payment-method");
+            if (selector) selector.value = "bolivia";
+            actualizarResumenSolicitudManual();
+        });
+        boliviaLink.dataset.configurado = "true";
+    }
 
     if (carrito.length === 0) {
         contenedorLista.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 4em 0; color:rgba(255,255,255,0.3);">Tu carrito de compras se encuentra vacío.</td></tr>`;
@@ -578,36 +658,6 @@ function renderizarPaginaCarrito() {
         contenedorLista.appendChild(tr);
     });
 
-    document.querySelectorAll('input[name="payment-option"]').forEach(radio => {
-        if (!radio.dataset.configurado) {
-            radio.addEventListener("change", actualizarResumenSolicitudManual);
-            radio.dataset.configurado = "true";
-        }
-    });
-
-    const formCheckout = document.getElementById("form-checkout-pass");
-    if (formCheckout && !formCheckout.dataset.checkoutConfigurado) {
-        formCheckout.addEventListener("submit", (e) => {
-            e.preventDefault();
-            despacharCarritoAWhatsApp();
-        });
-        formCheckout.dataset.checkoutConfigurado = "true";
-    }
-
-    const selectorMetodo = document.getElementById("cart-payment-method");
-    if (selectorMetodo && !selectorMetodo.dataset.configurado) {
-        selectorMetodo.addEventListener("change", actualizarResumenSolicitudManual);
-        selectorMetodo.dataset.configurado = "true";
-    }
-    const boliviaLink = document.getElementById("bolivia-zero-fee");
-    if (boliviaLink && !boliviaLink.dataset.configurado) {
-        boliviaLink.addEventListener("click", () => {
-            const selector = document.getElementById("cart-payment-method");
-            if (selector) selector.value = "bolivia";
-            actualizarResumenSolicitudManual();
-        });
-        boliviaLink.dataset.configurado = "true";
-    }
     actualizarResumenSolicitudManual();
 }
 
