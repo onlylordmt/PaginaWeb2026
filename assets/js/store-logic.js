@@ -124,14 +124,13 @@ function programarFinVisibilidadPromocionBlackFriday(fecha = new Date()) {
 }
 
 function obtenerPrecioPromocional(precioOriginal, fecha = new Date()) {
-    if (!esPromocionBlackFridayActiva(fecha) || precioOriginal <= 12) return precioOriginal;
+    if (!esPromocionBlackFridayActiva(fecha)) return precioOriginal;
     const precioOriginalCentavos = Math.round(precioOriginal * 100);
     const descuentoCentavos = calcularDescuentoUnitarioCentavos(precioOriginalCentavos);
     return (precioOriginalCentavos - descuentoCentavos) / 100;
 }
 
 function calcularDescuentoUnitarioCentavos(precioOriginalCentavos) {
-    if (precioOriginalCentavos <= 1200) return 0;
     // Redondeo monetario medio hacia arriba, aplicado por unidad y no sobre el subtotal.
     return Math.floor((precioOriginalCentavos * PORCENTAJE_PROMOCION_BLACK_FRIDAY + 50) / 100);
 }
@@ -396,7 +395,7 @@ function crearTarjetaSorteoMultitracks() {
                 </ul>
                 <h4>📋 Requisitos para participar</h4>
                 <ol>
-                    <li>Suscríbete al canal de YouTube (ONLY LORD).</li>
+                    <li>Suscríbete al canal de YouTube (ONLY LORD). <a class="giveaway-subscribe-button" href="https://www.youtube.com/@onlylordMT?sub_confirmation=1" target="_blank" rel="noopener noreferrer">SUSCRÍBETE</a></li>
                     <li>Compra multitracks en nuestra web (mientras más compres, más oportunidades tienes de ganar).</li>
                     <li>Debes estar presente en la transmisión en vivo el día del sorteo. Ese será el único lugar donde anunciaremos a los ganadores y entregaremos los regalos.</li>
                 </ol>
@@ -622,7 +621,7 @@ function construirResumenCarritoWhatsApp(metodo, fecha = new Date()) {
     if (carrito.length === 0) return "";
     const totales = calcularTotalesCarrito(carrito, true, fecha);
     const resumenDescuento = totales.descuento > 0
-        ? `Descuento Black Friday (30% en productos con precio superior a $12): -${formatearPrecioCheckout(totales.descuento)}`
+        ? `Descuento Black Friday (30%): -${formatearPrecioCheckout(totales.descuento)}`
         : `Descuento de oferta (no aplicable en esta fecha): -${formatearPrecioCheckout(totales.descuento)}`;
     const lineasProductos = carrito.map(item => {
         const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
@@ -645,7 +644,7 @@ function construirEnlaceSolicitudPagoConTarjeta(track, cantidad = 1, fecha = new
         `Subtotal: ${formatearPrecioCheckout(importes.subtotalCentavos / 100)}. ` +
         `Descuento de oferta: -${formatearPrecioCheckout(importes.descuentoCentavos / 100)}. ` +
         `Total a pagar: ${formatearPrecioCheckout(importes.totalCentavos / 100)}. ` +
-        `(aplica a productos con precio superior a $12; promoción válida del 1 al 7 de diciembre de 2026). ` +
+        `(oferta del 30% válida del 1 al 7 de diciembre de 2026). ` +
         `Por favor, confirma el enlace de pago por el total indicado.`;
     return `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
