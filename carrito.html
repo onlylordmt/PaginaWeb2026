@@ -169,6 +169,32 @@
             }
             .cart-gumroad-item > span { color: #fff; font-weight: 600; }
             .cart-gumroad-item .button { flex: 0 0 auto; }
+            .cart-gumroad-item a.button.small[aria-label^="Abrir pago de"] {
+                max-width: 100%;
+                height: auto;
+                min-height: 3.75em;
+                padding: 1em 1.5em;
+                background: #8f1830;
+                box-shadow: inset 0 0 0 2px #e6bd62, 0 2px 8px rgba(0,0,0,.2);
+                color: #fff !important;
+                font-size: 1em;
+                font-weight: 800;
+                line-height: 1.4;
+                white-space: normal;
+                transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+            }
+            .cart-gumroad-item a.button.small[aria-label^="Abrir pago de"]:hover {
+                background: #14532d;
+                box-shadow: inset 0 0 0 2px #f0cc75, 0 3px 10px rgba(0,0,0,.28);
+            }
+            .cart-gumroad-item a.button.small[aria-label^="Abrir pago de"]:active {
+                background: #103f24;
+                transform: translateY(1px);
+            }
+            .cart-gumroad-item a.button.small[aria-label^="Abrir pago de"]:focus-visible {
+                outline: 3px solid #ffd166;
+                outline-offset: 3px;
+            }
 
             #payment-country-status {
 				margin: 0.8em 0 0 0;
@@ -399,6 +425,7 @@
 
 			@media screen and (max-width: 736px) {
 				.cart-gumroad-item { align-items: flex-start; flex-direction: column; }
+				.cart-gumroad-item a.button.small[aria-label^="Abrir pago de"] { width: 100%; }
 				.payment-choice-grid { grid-template-columns: 1fr; }
 				.cart-item-price { min-width: 8em; }
 				#payment-method-panel {
