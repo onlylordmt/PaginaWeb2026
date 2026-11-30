@@ -1,0 +1,23 @@
+/* Precio de campaña: importe original y precio rebajado en una línea fluida. */
+.promo-price-before {
+	color: rgba(255, 255, 255, 0.58);
+
+	s {
+		text-decoration-thickness: 2px;
+	}
+}
+
+.promo-price-now {
+	display: inline-block;
+	margin-left: 0.35em;
+	color: #00e5ff;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+@media screen and (max-width: 480px) {
+	.promo-price-before,
+	.promo-price-now {
+		font-size: 0.95em;
+	}
+}

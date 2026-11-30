@@ -3,6 +3,7 @@
    ========================================================================== */
 
 const MI_TELEFONO_WHATSAPP = "59162276138";
+const PORCENTAJE_PROMOCION_BLACK_FRIDAY = 30;
 // Pendientes de confirmar por el titular: usuario público de Airtm y Takecard de Takenos.
 // No publicar identificadores hasta recibir y verificar los handles exactos.
 const IDENTIFICADORES_PUBLICOS_PAGO = {
@@ -99,19 +100,145 @@ function generarSlugMultitrack(titulo) {
         .replace(/^-|-$/g, "");
 }
 
-function obtenerPrecioItem(item) {
+function esPromocionBlackFridayActiva(fecha = new Date()) {
+    const anio = fecha.getFullYear();
+    const mes = fecha.getMonth();
+    const dia = fecha.getDate();
+    return anio === 2026 && mes === 11 && dia >= 1 && dia <= 7;
+}
+
+function configurarVisibilidadPromocionBlackFriday(fecha = new Date()) {
+    const visible = fecha.getFullYear() === 2026 &&
+        ((fecha.getMonth() === 10 && fecha.getDate() >= 30) ||
+            (fecha.getMonth() === 11 && fecha.getDate() <= 7));
+    document.querySelectorAll(".black-friday-banner, .cart-promo-notice").forEach(elemento => {
+        elemento.hidden = !visible;
+    });
+}
+
+function programarFinVisibilidadPromocionBlackFriday(fecha = new Date()) {
+    if (!esPromocionBlackFridayActiva(fecha)) return;
+    if (!document.querySelector(".black-friday-banner, .cart-promo-notice, #catalog-grid-container, #detail-track-price, #lista-carrito-productos")) return;
+    const finPromocion = new Date(2026, 11, 8);
+    window.setTimeout(() => window.location.reload(), finPromocion.getTime() - fecha.getTime());
+}
+
+function obtenerPrecioPromocional(precioOriginal, fecha = new Date()) {
+    if (!esPromocionBlackFridayActiva(fecha) || precioOriginal <= 12) return precioOriginal;
+    const precioOriginalCentavos = Math.round(precioOriginal * 100);
+    const descuentoCentavos = calcularDescuentoUnitarioCentavos(precioOriginalCentavos);
+    return (precioOriginalCentavos - descuentoCentavos) / 100;
+}
+
+function calcularDescuentoUnitarioCentavos(precioOriginalCentavos) {
+    if (precioOriginalCentavos <= 1200) return 0;
+    // Redondeo monetario medio hacia arriba, aplicado por unidad y no sobre el subtotal.
+    return Math.floor((precioOriginalCentavos * PORCENTAJE_PROMOCION_BLACK_FRIDAY + 50) / 100);
+}
+
+function crearDesglosePrecioPromocional(precioOriginal, precioPromocional, formatearPrecio) {
+    const precioAntes = document.createElement("span");
+    precioAntes.className = "promo-price-before";
+    const precioTachado = document.createElement("s");
+    precioTachado.textContent = formatearPrecio(precioOriginal);
+    precioAntes.appendChild(precioTachado);
+
+    const ahora = document.createElement("span");
+    ahora.className = "promo-price-now";
+    ahora.textContent = `(${formatearPrecio(precioPromocional)})`;
+    const desglose = document.createDocumentFragment();
+    desglose.append(precioAntes, ahora);
+    return desglose;
+}
+
+function añadirPrecioProducto(contenedor, precioOriginal, fecha = new Date(), formatearPrecio = formatearPrecioUSD) {
+    const precioPromocional = obtenerPrecioPromocional(precioOriginal, fecha);
+    if (precioPromocional < precioOriginal) {
+        contenedor.appendChild(crearDesglosePrecioPromocional(precioOriginal, precioPromocional, formatearPrecio));
+    } else {
+        contenedor.textContent = formatearPrecio(precioOriginal);
+    }
+}
+
+function formatearPrecioProductoParaMensaje(precioOriginal, fecha = new Date(), cantidad = 1) {
+    const importes = calcularTotalesProductoEnCentavos(precioOriginal, cantidad, true, fecha);
+    if (importes.descuentoCentavos > 0) {
+        return `~${formatearPrecioCheckout(importes.subtotalCentavos / 100)}~ (${formatearPrecioCheckout(importes.totalCentavos / 100)})`;
+    }
+    return formatearPrecioCheckout(importes.subtotalCentavos / 100);
+}
+
+function obtenerPrecioOriginalItem(item) {
     const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
     if (track) return track.precio;
     // No se acepta como precio válido un valor guardado/modificado en localStorage.
     return 0;
 }
 
-function calcularTotalesCarrito(carrito, aplicarDescuento = false) {
-    const subtotal = carrito.reduce((sum, item) => sum + obtenerPrecioItem(item), 0);
-    const porcentajeDescuento = aplicarDescuento ? 20 : 0;
-    const descuento = subtotal * (porcentajeDescuento / 100);
-    const total = subtotal - descuento;
-    return { subtotal, descuento, total, codigoValido: aplicarDescuento, porcentajeDescuento };
+function obtenerPrecioItem(item, fecha = new Date()) {
+    return obtenerPrecioPromocional(obtenerPrecioOriginalItem(item), fecha);
+}
+
+function obtenerCantidadItem(item) {
+    const valor = Number(item && (item.cantidad ?? item.quantity ?? item.qty));
+    if (!Number.isFinite(valor)) return 1;
+    return Math.max(1, Math.min(99, Math.floor(valor)));
+}
+
+function calcularTotalesProductoEnCentavos(precioOriginal, cantidad, aplicarDescuento, fechaCalculo) {
+    const cantidadSegura = obtenerCantidadItem({ cantidad });
+    const precioOriginalCentavos = Math.round(precioOriginal * 100);
+    const descuentoUnitarioCentavos = aplicarDescuento && esPromocionBlackFridayActiva(fechaCalculo)
+        ? calcularDescuentoUnitarioCentavos(precioOriginalCentavos)
+        : 0;
+    const subtotalCentavos = precioOriginalCentavos * cantidadSegura;
+    const descuentoCentavos = descuentoUnitarioCentavos * cantidadSegura;
+    return {
+        subtotalCentavos,
+        descuentoCentavos,
+        totalCentavos: subtotalCentavos - descuentoCentavos
+    };
+}
+
+function añadirPrecioProductoConCantidad(contenedor, precioOriginal, cantidad, fecha, formatearPrecio) {
+    const importes = calcularTotalesProductoEnCentavos(precioOriginal, cantidad, true, fecha);
+    if (importes.descuentoCentavos > 0) {
+        contenedor.appendChild(crearDesglosePrecioPromocional(
+            importes.subtotalCentavos / 100,
+            importes.totalCentavos / 100,
+            formatearPrecio
+        ));
+    } else {
+        contenedor.textContent = formatearPrecio(importes.subtotalCentavos / 100);
+    }
+}
+
+function calcularTotalesCarrito(carrito, aplicarDescuento = false, fechaCalculo = new Date()) {
+    let subtotalCentavos = 0;
+    let descuentoCentavos = 0;
+    carrito.forEach(item => {
+        const cantidad = obtenerCantidadItem(item);
+        const importes = calcularTotalesProductoEnCentavos(
+            obtenerPrecioOriginalItem(item),
+            cantidad,
+            aplicarDescuento,
+            fechaCalculo
+        );
+        subtotalCentavos += importes.subtotalCentavos;
+        descuentoCentavos += importes.descuentoCentavos;
+    });
+    const totalCentavos = subtotalCentavos - descuentoCentavos;
+    const subtotal = subtotalCentavos / 100;
+    const total = totalCentavos / 100;
+    const descuento = descuentoCentavos / 100;
+    const promocionActiva = aplicarDescuento && esPromocionBlackFridayActiva(fechaCalculo);
+    return {
+        subtotal,
+        descuento,
+        total,
+        codigoValido: aplicarDescuento && promocionActiva,
+        porcentajeDescuento: promocionActiva ? PORCENTAJE_PROMOCION_BLACK_FRIDAY : 0
+    };
 }
 
 function formatearPrecioUSD(monto) {
@@ -141,6 +268,8 @@ const LIBRERIA_RECURSOS_GRATIS = [
 document.addEventListener("DOMContentLoaded", () => {
     inicializarCarritoHeader();
     actualizarContadorMenu();
+    configurarVisibilidadPromocionBlackFriday();
+    programarFinVisibilidadPromocionBlackFriday();
 
     const gridMultitracks = document.getElementById("catalog-grid-container");
     if (gridMultitracks) {
@@ -197,12 +326,16 @@ function renderizarTarjetasTienda(lista, idContenedor = "catalog-grid-container"
     if (!contenedorGrid) return;
 
     contenedorGrid.innerHTML = "";
+    if (idContenedor === "catalog-grid-container") {
+        contenedorGrid.appendChild(crearTarjetaSorteoMultitracks());
+    }
     if (lista.length === 0) {
         if (mensajeNoResultados) mensajeNoResultados.style.display = "block";
         return;
     }
     if (mensajeNoResultados) mensajeNoResultados.style.display = "none";
 
+    const fechaPrecios = new Date();
     lista.forEach((track, index) => {
         const tarjeta = document.createElement("a");
         tarjeta.className = "track-card";
@@ -226,11 +359,14 @@ function renderizarTarjetasTienda(lista, idContenedor = "catalog-grid-container"
                 <div class="track-card-info">
                     <h3>${track.titulo}</h3>
                     <span class="artist">${track.artista}</span>
-                    <span class="track-price-tag">${formatearPrecioUSD(track.precio)}</span>
+                    <span class="track-price-tag"></span>
                 </div>
                 <span class="button btn-card-action">Más Información</span>
             </div>
         `;
+
+        const precioTarjeta = tarjeta.querySelector(".track-price-tag");
+        añadirPrecioProducto(precioTarjeta, track.precio, fechaPrecios);
 
         contenedorGrid.appendChild(tarjeta);
 
@@ -239,6 +375,38 @@ function renderizarTarjetasTienda(lista, idContenedor = "catalog-grid-container"
             tarjeta.style.transform = "translateY(0)";
         }, 50);
     });
+}
+
+function crearTarjetaSorteoMultitracks() {
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "giveaway-promo";
+    tarjeta.setAttribute("aria-labelledby", "giveaway-heading");
+    tarjeta.innerHTML = `
+        <h3 id="giveaway-heading">PARTICIPA POR UN SORTEO DE 7 MULTITRACKS GRATIS</h3>
+        <details>
+            <summary>VER MÁS DETALLES</summary>
+            <div class="giveaway-details">
+                <h4>🎁 ¡Gran Sorteo de Fin de Año en ONLY LORD! 🎁</h4>
+                <p>Celebra con nosotros y llévate multitracks de regalo. Así funciona:</p>
+                <h4>🏆 Los premios</h4>
+                <ul>
+                    <li><strong>1er premio:</strong> Pack de <strong>7 multitracks</strong>.</li>
+                    <li><strong>2do premio:</strong> Pack de <strong>5 multitracks</strong>.</li>
+                    <li><strong>¡Todos ganan!</strong> Solo por participar, te llevas <strong>1 multitrack de regalo</strong>.</li>
+                </ul>
+                <h4>📋 Requisitos para participar</h4>
+                <ol>
+                    <li>Suscríbete al canal de YouTube (ONLY LORD).</li>
+                    <li>Compra multitracks en nuestra web (mientras más compres, más oportunidades tienes de ganar).</li>
+                    <li>Debes estar presente en la transmisión en vivo el día del sorteo. Ese será el único lugar donde anunciaremos a los ganadores y entregaremos los regalos.</li>
+                </ol>
+                <h4>📅 Fecha del sorteo</h4>
+                <p>Domingo <strong>20 de diciembre</strong> (transmisión en vivo por nuestro canal de YouTube ONLY LORD).</p>
+                <p class="giveaway-note">El multitrack de regalo se entrega únicamente a los asistentes en vivo.</p>
+            </div>
+        </details>
+    `;
+    return tarjeta;
 }
 
 function enviarAlMoldeDetalle(idTrack) {
@@ -378,8 +546,13 @@ function obtenerCarrito() {
         const carrito = JSON.parse(localStorage.getItem("onlylord_cart") || "[]");
         if (!Array.isArray(carrito)) return [];
         const productosDisponibles = new Set(LIBRERIA_MULTITRACKS.map(track => track.id));
-        const carritoActualizado = carrito.filter(item => item && typeof item.id === "string" && productosDisponibles.has(item.id));
-        if (carritoActualizado.length !== carrito.length) {
+        const cantidades = new Map();
+        carrito.forEach(item => {
+            if (!item || typeof item.id !== "string" || !productosDisponibles.has(item.id)) return;
+            cantidades.set(item.id, Math.min(99, (cantidades.get(item.id) || 0) + obtenerCantidadItem(item)));
+        });
+        const carritoActualizado = Array.from(cantidades, ([id, cantidad]) => ({ id, cantidad }));
+        if (JSON.stringify(carritoActualizado) !== JSON.stringify(carrito)) {
             localStorage.setItem("onlylord_cart", JSON.stringify(carritoActualizado));
         }
         return carritoActualizado;
@@ -389,11 +562,12 @@ function obtenerCarrito() {
 }
 function actualizarContadorMenu() {
     const carrito = obtenerCarrito();
-    document.querySelectorAll(".cart-counter-nav").forEach(el => { el.innerText = carrito.length; });
+    const cantidadTotal = carrito.reduce((sum, item) => sum + obtenerCantidadItem(item), 0);
+    document.querySelectorAll(".cart-counter-nav").forEach(el => { el.innerText = cantidadTotal; });
 
     document.querySelectorAll("#menu a, .links a").forEach(link => {
         if (link.innerHTML.includes("Mi Carrito")) {
-            link.innerHTML = `<span class="icon solid fa-shopping-cart"></span> Mi Carrito (${carrito.length})`;
+            link.innerHTML = `<span class="icon solid fa-shopping-cart"></span> Mi Carrito (${cantidadTotal})`;
         }
     });
 }
@@ -404,11 +578,12 @@ function añadirAlCarritoLocal(id, titulo, categoria, precio) {
         lanzarNotificacionPremium("Este producto no está disponible en el catálogo.");
         return;
     }
-    if (carrito.some(item => item.id === id)) {
-        lanzarNotificacionPremium(`"${titulo}" ya está en tu carrito.`);
-        return;
+    const existente = carrito.find(item => item.id === id);
+    if (existente) {
+        existente.cantidad = Math.min(99, obtenerCantidadItem(existente) + 1);
+    } else {
+        carrito.push({ id, cantidad: 1 });
     }
-    carrito.push({ id });
     localStorage.setItem("onlylord_cart", JSON.stringify(carrito));
     actualizarContadorMenu();
     lanzarNotificacionPremium(`"${titulo}" añadido al carrito.`);
@@ -442,19 +617,37 @@ function obtenerNombreMetodoPago(metodo) {
     return "Por coordinar";
 }
 
-function construirResumenCarritoWhatsApp(metodo) {
+function construirResumenCarritoWhatsApp(metodo, fecha = new Date()) {
     const carrito = obtenerCarrito();
     if (carrito.length === 0) return "";
-    const totales = calcularTotalesCarrito(carrito, true);
+    const totales = calcularTotalesCarrito(carrito, true, fecha);
+    const resumenDescuento = totales.descuento > 0
+        ? `Descuento Black Friday (30% en productos con precio superior a $12): -${formatearPrecioCheckout(totales.descuento)}`
+        : `Descuento de oferta (no aplicable en esta fecha): -${formatearPrecioCheckout(totales.descuento)}`;
     const lineasProductos = carrito.map(item => {
         const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
-        return `  - *${track ? track.titulo : "Producto no disponible"}* — ${formatearPrecioCheckout(obtenerPrecioItem(item))}`;
+        const cantidad = obtenerCantidadItem(item);
+        return track
+            ? `  - *${track.titulo}* × ${cantidad} — ${formatearPrecioProductoParaMensaje(track.precio, fecha, cantidad)}`
+            : "  - *Producto no disponible*";
     });
     return `Hola, *ONLY LORD*.\nSolicito confirmación de disponibilidad para el siguiente pedido:\n\n` +
         `*📋 PAGO*\n• Método de pago: ${obtenerNombreMetodoPago(metodo)}\n\n` +
         `*🛒 RESUMEN DE LA COMPRA*\n• Producto:\n${lineasProductos.join("\n")}\n` +
-        `• Precio:\n  Subtotal: ${formatearPrecioCheckout(totales.subtotal)}\n  Descuento (20%): -${formatearPrecioCheckout(totales.descuento)}\n  Total con descuento: ${formatearPrecioCheckout(totales.total)}\n\n` +
+        `• Precio:\n  Subtotal: ${formatearPrecioCheckout(totales.subtotal)}\n  ${resumenDescuento}\n  Total a pagar: ${formatearPrecioCheckout(totales.total)}\n\n` +
         `*💳 COMPROBANTE DE PAGO*\nManda tu comprobante de pago al WhatsApp.\n\nGracias.`;
+}
+
+function construirEnlaceSolicitudPagoConTarjeta(track, cantidad = 1, fecha = new Date()) {
+    const importes = calcularTotalesProductoEnCentavos(track.precio, cantidad, true, fecha);
+    const mensaje = `Hola, ONLY LORD. Solicito un enlace de pago con tarjeta/PayPal para *${track.titulo}*. ` +
+        `Cantidad: ${obtenerCantidadItem({ cantidad })}. ` +
+        `Subtotal: ${formatearPrecioCheckout(importes.subtotalCentavos / 100)}. ` +
+        `Descuento de oferta: -${formatearPrecioCheckout(importes.descuentoCentavos / 100)}. ` +
+        `Total a pagar: ${formatearPrecioCheckout(importes.totalCentavos / 100)}. ` +
+        `(aplica a productos con precio superior a $12; promoción válida del 1 al 7 de diciembre de 2026). ` +
+        `Por favor, confirma el enlace de pago por el total indicado.`;
+    return `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
 function actualizarResumenSolicitudManual() {
@@ -481,21 +674,23 @@ function actualizarResumenSolicitudManual() {
     const resumen = document.getElementById("manual-payment-summary");
     if (resumen) resumen.style.display = opcion === "other" && carrito.length > 0 ? "block" : "none";
 
-    const totales = calcularTotalesCarrito(carrito, true);
+    const fechaPrecios = new Date();
+    const totales = calcularTotalesCarrito(carrito, true, fechaPrecios);
     const lista = document.getElementById("manual-summary-products");
     if (lista) {
         lista.replaceChildren();
         carrito.forEach(item => {
             const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
+            const cantidad = obtenerCantidadItem(item);
             const li = document.createElement("li");
-            li.textContent = `${track ? track.titulo : "Producto no disponible"} — ${formatearPrecioCheckout(obtenerPrecioItem(item))}`;
+            li.append(document.createTextNode(track ? `${track.titulo} × ${cantidad} — ` : "Producto no disponible"));
+            if (track) añadirPrecioProductoConCantidad(li, track.precio, cantidad, fechaPrecios, formatearPrecioCheckout);
             lista.appendChild(li);
         });
     }
     const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
     setText("manual-summary-method", obtenerNombreMetodoPago(metodo));
     setText("manual-summary-subtotal", formatearPrecioCheckout(totales.subtotal));
-    setText("manual-summary-discount", `-${formatearPrecioCheckout(totales.descuento)} (20%)`);
     setText("manual-summary-total", formatearPrecioCheckout(totales.total));
 }
 
@@ -545,6 +740,7 @@ function renderizarOpcionesPagoGumroad(carrito) {
     if (!contenedor) return;
     contenedor.replaceChildren();
 
+    const fechaPrecios = new Date();
     carrito.forEach(item => {
         const track = LIBRERIA_MULTITRACKS.find(producto => producto.id === item.id);
         if (!track || !track.gumroadUrl) return;
@@ -552,14 +748,22 @@ function renderizarOpcionesPagoGumroad(carrito) {
         const fila = document.createElement("div");
         fila.className = "cart-gumroad-item";
         const nombre = document.createElement("span");
-        nombre.textContent = `${track.titulo} — ${formatearPrecioCheckout(track.precio)}`;
+        nombre.append(`${track.titulo} × ${obtenerCantidadItem(item)} — `);
+        añadirPrecioProducto(nombre, track.precio, fechaPrecios, formatearPrecioCheckout);
         const enlace = document.createElement("a");
         enlace.className = "button small";
-        enlace.href = track.gumroadUrl;
         enlace.target = "_blank";
         enlace.rel = "noopener noreferrer";
-        enlace.textContent = "COMPRAR MULTITRACK";
-        enlace.setAttribute("aria-label", `Abrir pago de ${track.titulo} en Gumroad`);
+        if (obtenerPrecioPromocional(track.precio, fechaPrecios) < track.precio) {
+            // No redirigir a Gumroad con su precio fijo cuando hay oferta; se solicita un enlace por el monto rebajado.
+            enlace.href = construirEnlaceSolicitudPagoConTarjeta(track, obtenerCantidadItem(item), fechaPrecios);
+            enlace.textContent = "SOLICITAR PAGO CON DESCUENTO";
+            enlace.setAttribute("aria-label", `Solicitar por WhatsApp un enlace de pago con descuento para ${track.titulo}`);
+        } else {
+            enlace.href = track.gumroadUrl;
+            enlace.textContent = "COMPRAR MULTITRACK";
+            enlace.setAttribute("aria-label", `Abrir pago de ${track.titulo} en Gumroad`);
+        }
         fila.append(nombre, enlace);
         contenedor.appendChild(fila);
     });
@@ -614,9 +818,10 @@ function renderizarPaginaCarrito() {
         return;
     }
 
+    const fechaPrecios = new Date();
     carrito.forEach((item, index) => {
         const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
-        const precio = obtenerPrecioItem(item);
+        if (!track) return;
         const tr = document.createElement("tr");
         const numero = document.createElement("td");
         const numeroTexto = document.createElement("strong");
@@ -626,7 +831,7 @@ function renderizarPaginaCarrito() {
         const nombre = document.createElement("td");
         const nombreTexto = document.createElement("span");
         nombreTexto.style.cssText = "color:#ffffff;font-weight:700;text-transform:uppercase;font-size:0.9em;letter-spacing:0.05em;";
-        nombreTexto.textContent = track ? track.titulo : "Producto no disponible";
+        nombreTexto.textContent = track ? `${track.titulo} × ${obtenerCantidadItem(item)}` : "Producto no disponible";
         nombre.appendChild(nombreTexto);
 
         const categoria = document.createElement("td");
@@ -637,8 +842,7 @@ function renderizarPaginaCarrito() {
 
         const celdaPrecio = document.createElement("td");
         celdaPrecio.className = "cart-item-price";
-        celdaPrecio.style.cssText = "text-align:right;font-weight:700;color:var(--onlylord-accent);";
-        celdaPrecio.textContent = formatearPrecioCheckout(precio);
+        añadirPrecioProducto(celdaPrecio, track.precio, fechaPrecios, formatearPrecioCheckout);
 
         const acciones = document.createElement("td");
         acciones.style.textAlign = "right";
@@ -662,11 +866,8 @@ function renderizarPaginaCarrito() {
 }
 
 function actualizarResumenTotalesCarrito() {
-    document.querySelectorAll(".cart-item-price").forEach((elemento, indice) => {
-        const carrito = obtenerCarrito();
-        if (carrito[indice]) elemento.textContent = formatearPrecioCheckout(obtenerPrecioItem(carrito[indice]));
-    });
-    actualizarResumenSolicitudManual();}
+    renderizarPaginaCarrito();
+}
 
 function despacharCarritoAWhatsApp() {
     const formulario = document.getElementById("form-checkout-pass");
@@ -801,9 +1002,8 @@ function cargarDatosEnElMoldeDetalle() {
 
     const elPrecio = document.getElementById("detail-track-price");
     if (elPrecio) {
-        const precio = document.createElement("strong");
-        precio.textContent = formatearPrecioUSD(track.precio);
-        elPrecio.replaceChildren(precio);
+        elPrecio.replaceChildren();
+        añadirPrecioProducto(elPrecio, track.precio);
     }
 
     const setSpec = (id, value) => {

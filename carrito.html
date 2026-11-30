@@ -136,6 +136,18 @@
             .payment-choice-card span { display: flex; flex-direction: column; }
             .payment-choice-card small { margin-top: .35em; color: rgba(255,255,255,.65); }
             .payment-option-panel { margin-top: 1.2em; }
+			.cart-promo-notice {
+				margin: 1.5em 0;
+				padding: 1em 1.2em;
+				border: 1px solid rgba(255, 209, 102, 0.55);
+				border-left: 4px solid #ffd166;
+				border-radius: 5px;
+				background: rgba(255, 209, 102, 0.08);
+				color: #ffd166;
+				font-weight: 800;
+				letter-spacing: 0.03em;
+			}
+			.cart-item-price { text-align: right; font-weight: 700; color: var(--onlylord-accent); }
             .bolivia-payment-highlight { display: block; margin: 1em 0; padding: .75em 1em; text-align: center; border: 1px solid #00f2fe; border-radius: 5px; background: rgba(0,242,254,.1); color: #fff !important; font-weight: 800; }
             .payment-proof-note { margin: 1.2em 0; padding: .8em 1em; border-left: 3px solid #25D366; background: rgba(37,211,102,.08); }
 
@@ -387,6 +399,8 @@
 
 			@media screen and (max-width: 736px) {
 				.cart-gumroad-item { align-items: flex-start; flex-direction: column; }
+				.payment-choice-grid { grid-template-columns: 1fr; }
+				.cart-item-price { min-width: 8em; }
 				#payment-method-panel {
 					padding: 2.4em 1em 1.2em;
 				}
@@ -451,6 +465,7 @@
 
 									<h3 class="major">Resumen de tu Pedido</h3>
 									<p>A continuación se listan los recursos seleccionados. Elige una de las opciones de pago disponibles.</p>
+									<p class="cart-promo-notice" hidden>BLACK FRIDAY: 30% de descuento en productos con precio superior a $12. Promoción válida del 1 al 7 de diciembre de 2026.</p>
 
 									<!-- Tabla Interactiva controlada por JS -->
 									<div class="table-wrapper">
@@ -474,7 +489,7 @@
                                         <h3 class="major" id="payment-options-heading">Elige tu método de pago</h3>
                                         <div class="payment-choice-grid">
                                             <label class="payment-choice-card"><input type="radio" name="payment-option" value="gumroad" checked /><span><strong>Pagar con Tarjeta / PayPal</strong></span></label>
-                                                                                        <label class="payment-choice-card"><input type="radio" name="payment-option" value="other" /><span><strong>Otro método (-20% de Descuento)</strong></span></label>
+                                            <label class="payment-choice-card"><input type="radio" name="payment-option" value="other" /><span><strong>PAGAR CON OTRO MÉTODO</strong></span></label>
                                         </div>
                                         <div id="gumroad-payment-panel" class="payment-option-panel">
                                             <div id="cart-gumroad-payments" class="cart-gumroad-payments"></div>
@@ -515,8 +530,7 @@
                                                 <section id="manual-payment-summary" class="manual-payment-summary" aria-live="polite">
                                                     <h4>Resumen de tu pedido</h4><p>Método elegido: <strong id="manual-summary-method"></strong></p><ul id="manual-summary-products"></ul>
                                                     <div class="cart-totals-row"><span>Subtotal</span><strong id="manual-summary-subtotal"></strong></div>
-                                                    <div class="cart-totals-row"><span>Descuento (20%)</span><strong id="manual-summary-discount"></strong></div>
-                                                    <div class="cart-totals-row total-final"><span>Total con descuento</span><strong id="manual-summary-total"></strong></div>
+                                                    <div class="cart-totals-row total-final"><span>Total a pagar</span><strong id="manual-summary-total"></strong></div>
                                                 </section>
                                                 <p id="checkout-whatsapp-status" aria-live="polite"></p>
                                                 <ul class="actions stacked"><li><button type="submit" id="btn-finalizar-compra" class="button primary btn-checkout-finish">Finalizar compra por WhatsApp</button></li></ul>

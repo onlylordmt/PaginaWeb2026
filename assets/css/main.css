@@ -700,6 +700,27 @@ body.is-menu-visible #page-wrapper { filter: none !important; }
     letter-spacing: 0.05em;
 }
 
+/* Precio de campaña: original tachado y precio rebajado entre paréntesis. */
+.promo-price-before {
+    color: rgba(255, 255, 255, 0.58);
+}
+.promo-price-before s {
+    text-decoration-thickness: 2px;
+}
+.promo-price-now {
+    display: inline-block;
+    margin-left: 0.35em;
+    color: #00e5ff;
+    font-weight: 800;
+    white-space: nowrap;
+}
+@media screen and (max-width: 480px) {
+    .promo-price-before,
+    .promo-price-now {
+        font-size: 0.95em;
+    }
+}
+
 .cart-totals-box {
     background: var(--onlylord-bg-estudio);
     border: solid 1px rgba(255, 255, 255, 0.06);
