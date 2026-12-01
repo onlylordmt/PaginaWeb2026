@@ -637,18 +637,6 @@ function construirResumenCarritoWhatsApp(metodo, fecha = new Date()) {
         `*💳 COMPROBANTE DE PAGO*\nManda tu comprobante de pago al WhatsApp.\n\nGracias.`;
 }
 
-function construirEnlaceSolicitudPagoConTarjeta(track, cantidad = 1, fecha = new Date()) {
-    const importes = calcularTotalesProductoEnCentavos(track.precio, cantidad, true, fecha);
-    const mensaje = `Hola, ONLY LORD. Solicito un enlace de pago con tarjeta/PayPal para *${track.titulo}*. ` +
-        `Cantidad: ${obtenerCantidadItem({ cantidad })}. ` +
-        `Subtotal: ${formatearPrecioCheckout(importes.subtotalCentavos / 100)}. ` +
-        `Descuento de oferta: -${formatearPrecioCheckout(importes.descuentoCentavos / 100)}. ` +
-        `Total a pagar: ${formatearPrecioCheckout(importes.totalCentavos / 100)}. ` +
-        `(oferta del 30% válida del 1 al 7 de diciembre de 2026). ` +
-        `Por favor, confirma el enlace de pago por el total indicado.`;
-    return `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-}
-
 function actualizarResumenSolicitudManual() {
     const opcion = obtenerOpcionPago();
     const metodo = obtenerMetodoPagoSeleccionado();
@@ -754,13 +742,12 @@ function renderizarOpcionesPagoGumroad(carrito) {
         enlace.target = "_blank";
         enlace.rel = "noopener noreferrer";
         if (obtenerPrecioPromocional(track.precio, fechaPrecios) < track.precio) {
-            // No redirigir a Gumroad con su precio fijo cuando hay oferta; se solicita un enlace por el monto rebajado.
-            enlace.href = construirEnlaceSolicitudPagoConTarjeta(track, obtenerCantidadItem(item), fechaPrecios);
-            enlace.textContent = "SOLICITAR PAGO CON DESCUENTO";
-            enlace.setAttribute("aria-label", `Solicitar por WhatsApp un enlace de pago con descuento para ${track.titulo}`);
+            enlace.href = track.gumroadUrl;
+            enlace.textContent = "COMPRAR AHORA";
+            enlace.setAttribute("aria-label", `Solicitar pago con descuento de ${track.titulo} en Gumroad`);
         } else {
             enlace.href = track.gumroadUrl;
-            enlace.textContent = "COMPRAR MULTITRACK";
+            enlace.textContent = "COMPRAR AHORA";
             enlace.setAttribute("aria-label", `Abrir pago de ${track.titulo} en Gumroad`);
         }
         fila.append(nombre, enlace);

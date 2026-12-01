@@ -19,7 +19,8 @@ function crearElemento() {
         append(...hijos) { this.children.push(...hijos); },
         appendChild(hijo) { this.children.push(hijo); return hijo; },
         replaceChildren(...hijos) { this.children = hijos; },
-        setAttribute() {},
+        setAttribute(name, value) { this[name] = value; },
+        getAttribute(name) { return this[name] || null; },
         addEventListener() {}
     };
 }
@@ -153,13 +154,25 @@ class FechaFija extends NativeDate {
 context.Date = FechaFija;
 context.renderizarOpcionesPagoGumroad([{ id: "salvador", cantidad: 2 }]);
 let enlacePago = elementos.get("cart-gumroad-payments").children[0].children[1];
-assert(enlacePago.href.includes("wa.me/"), true, "Producto barato en oferta usa solicitud manual por WhatsApp");
 const productoDoce = context.LIBRERIA_MULTITRACKS.find(track => track.id === "salvador");
+assert(enlacePago.href, productoDoce.gumroadUrl, "Producto barato en oferta redirige a su checkout Gumroad configurado");
+assert(enlacePago.textContent, "COMPRAR AHORA", "El botón Gumroad muestra el texto solicitado exactamente");
+assert(enlacePago.getAttribute("aria-label"), "Solicitar pago con descuento de SALVADOR en Gumroad",
+    "La etiqueta accesible indica checkout Gumroad");
+const productosConPagoGumroad = ["alma-mia", "hay-libertad-remix"];
+context.renderizarOpcionesPagoGumroad(productosConPagoGumroad.map(id => ({ id, cantidad: 1 })));
+productosConPagoGumroad.forEach((id, indice) => {
+    const producto = context.LIBRERIA_MULTITRACKS.find(track => track.id === id);
+    const enlace = elementos.get("cart-gumroad-payments").children[indice].children[1];
+    assert(enlace.href, producto.gumroadUrl, `El enlace de descuento de ${id} conserva su destino Gumroad`);
+    assert(enlace.textContent, "COMPRAR AHORA", `El botón Gumroad de ${id} usa el texto solicitado exactamente`);
+    assert(enlace.href.includes("wa.me/"), false, `El enlace de descuento de ${id} no abre WhatsApp`);
+});
 const precioSalvador = productoDoce.precio;
 productoDoce.precio = 12;
 context.renderizarOpcionesPagoGumroad([{ id: "salvador", cantidad: 1 }]);
 enlacePago = elementos.get("cart-gumroad-payments").children[0].children[1];
-assert(enlacePago.href.includes("wa.me/"), true, "Producto de $12 en oferta no va a Gumroad a precio fijo");
+assert(enlacePago.href, productoDoce.gumroadUrl, "Producto de $12 en oferta conserva su URL Gumroad configurada");
 productoDoce.precio = precioSalvador;
 context.actualizarResumenSolicitudManual();
 assert(elementos.get("manual-summary-method").textContent, "Por coordinar", "Método manual sin seleccionar");
@@ -188,8 +201,5 @@ assert(mensajeWhatsApp.includes("× 2 — ~$39.98 USD~ ($27.98 USD)"), true, "L�
 assert(mensajeWhatsApp.includes("Descuento Black Friday (30%): -$12.00 USD"), true,
     "Mensaje conserva el importe de descuento del resumen");
 assert(mensajeWhatsApp.includes("Total a pagar: $27.98 USD"), true, "Mensaje usa el total del resumen");
-assert(decodeURIComponent(context.construirEnlaceSolicitudPagoConTarjeta(
-    context.LIBRERIA_MULTITRACKS.find(track => track.id === "alma-mia"), 2, fechaActiva
-).split("text=")[1]).includes("Total a pagar: $27.98 USD"), true, "Solicitud de pago incluye importe correcto");
 
 console.log("Comprobaciones focalizadas de descuento y checkout: OK");
