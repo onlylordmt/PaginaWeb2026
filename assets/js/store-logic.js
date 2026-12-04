@@ -940,6 +940,8 @@ function cargarDatosEnElMoldeDetalle() {
     const catalogo = document.getElementById("catalog-mode");
     const noEncontrado = document.getElementById("track-not-found");
     const detalle = document.getElementById("wrapper");
+    const sorteoDetalle = document.getElementById("giveaway-detail-section");
+    const contenedorSorteoDetalle = document.getElementById("giveaway-detail-container");
     const recomendaciones = document.getElementById("recommendations-section");
 
     if (!slug) {
@@ -949,6 +951,7 @@ function cargarDatosEnElMoldeDetalle() {
         }
         if (noEncontrado) noEncontrado.hidden = true;
         if (detalle) detalle.hidden = true;
+        if (sorteoDetalle) sorteoDetalle.hidden = true;
         if (recomendaciones) recomendaciones.hidden = true;
         return;
     }
@@ -958,6 +961,7 @@ function cargarDatosEnElMoldeDetalle() {
         if (catalogo) catalogo.hidden = true;
         if (noEncontrado) noEncontrado.hidden = false;
         if (detalle) detalle.hidden = true;
+        if (sorteoDetalle) sorteoDetalle.hidden = true;
         if (recomendaciones) recomendaciones.hidden = true;
         return;
     }
@@ -965,7 +969,11 @@ function cargarDatosEnElMoldeDetalle() {
     if (catalogo) catalogo.hidden = true;
     if (noEncontrado) noEncontrado.hidden = true;
     if (detalle) detalle.hidden = false;
+    if (sorteoDetalle) sorteoDetalle.hidden = false;
     if (recomendaciones) recomendaciones.hidden = false;
+    if (contenedorSorteoDetalle) {
+        contenedorSorteoDetalle.replaceChildren(crearTarjetaSorteoMultitracks());
+    }
     document.getElementById("detail-track-title").innerText = track.titulo;
     document.getElementById("detail-track-artist").innerText = track.artista;
 
