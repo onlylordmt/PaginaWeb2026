@@ -46,50 +46,62 @@ const LIBRERIA_MULTITRACKS = [
     { id: "intro-lo-mio-no-pasa", titulo: "INTRO LO MÍO NO PASA", artista: "ALEX ZURDO", precio: 25.99, ytId: "wZHXz2-zb2c", gumroadUrl: "https://beltsasar.gumroad.com/l/AZ3Lord?wanted=true", acorde: "C#", tempo: "110 bpm", cantidadTracks: 21, pesoTrack: "87 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "alex zurdo", "urbano"], stems: ["Acordeon", "Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guia", "Guitar Sample", "Hit Orq", "Keys 1 y 2", "Lead 1 y 2", "Piano Live", "Organ", "Pad", "Percussion", "Pluck", "Synth Bass", "Synth", "Vox Sample"] },
     { id: "cantos-de-liberacion-en-unidad", titulo: "CANTOS DE LIBERACIÓN & EN UNIDAD", artista: "GENESIS CAMPOS", precio: 25.99, ytId: "1h9VhrDV7FQ", gumroadUrl: "https://beltsasar.gumroad.com/l/gencLord?wanted=true", acorde: "Cm", tempo: "155 bpm", cantidadTracks: 15, pesoTrack: "104 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "genesis campos", "medley"], stems: ["Acordeon", "AC", "Bass Live", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines", "Sinfonia"] },
     { id: "medley-danza-de-amor", titulo: "MEDLEY DANZA DE AMOR", artista: "CCINT", precio: 9.99, ytId: "oKJWZWpypQw", gumroadUrl: "https://beltsasar.gumroad.com/l/hqgox?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 13, pesoTrack: "166 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "ccint"], stems: ["Bass Live", "Click Track", "Drums Live", "EG", "Organ", "Guia", "Piano", "Percussion", "Seccion Metales", "Seccion Violines"] },
-    { id: "mix-genesis-campos", titulo: "MIX GENESIS CAMPOS", artista: "GENESIS CAMPOS", precio: 19.99, ytId: "p9QhzFX-FgE", gumroadUrl: "https://beltsasar.gumroad.com/l/mixgc4Lord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "204 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "genesis campos", "worship"], stems: ["Acordeon", "AC", "Bass Live", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Mandolin", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines"] }
+    { id: "mix-genesis-campos", titulo: "MIX GENESIS CAMPOS", artista: "GENESIS CAMPOS", precio: 19.99, ytId: "p9QhzFX-FgE", gumroadUrl: "https://beltsasar.gumroad.com/l/mixgc4Lord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "204 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "genesis campos", "worship"], stems: ["Acordeon", "AC", "Bass Live", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Mandolin", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines"] },
+    { id: "medley-madiel-lara", titulo: "MEDLEY MADIEL LARA", artista: "MADIEL LARA DRUMCAM", precio: 59.99, ytId: "L1XCWXd6a-s", gumroadUrl: "https://beltsasar.gumroad.com/l/madiellaraLORD?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 17, pesoTrack: "140 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "madiel lara", "drumcam"], stems: ["Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guitar Live", "Guia", "Hit Orq", "Keys 1 y 2", "Loop", "Pad", "Pluck", "Synth 1 y 2", "Violin", "Vocal Chops"] }
 ];
 
-// Conteos públicos consultados en YouTube el 2026-11-26; null indica que no se pudo obtener un conteo.
+// Conteos públicos consultados en YouTube el 2026-12-04; null indica que no se pudo obtener un conteo.
 const VISTAS_YOUTUBE_MULTITRACKS = {
-    "4TulfAu8AeU": 646,
-    "QQS3hc00RK4": 499,
-    "zGiTsZVtQ9A": 1375,
-    "9h0NwcsWMNE": 742,
-    "NHieltD_310": 3098,
-    "BQFtmlfKr0Y": 5063,
-    "4iGNPJgOOIw": 428,
-    "R52eoZr_sWg": 471,
-    "OscK7rdACjc": 854,
-    "ipMtyBpOgSU": 1314,
-    "14eRH7z7lg4": 508,
-    "b5d5j3CW6Vo": 649,
-    "jD81VUqcRBE": 485,
-    "WLNGleSSh2M": 301,
-    "EiE_1wigCRU": 285,
-    "RjpYd6R5msg": 1424,
-    "qTNHdnxHd-o": 176,
-    "w_LFCopstUk": 534,
+    "4TulfAu8AeU": 669,
+    "QQS3hc00RK4": 515,
+    "zGiTsZVtQ9A": 1449,
+    "9h0NwcsWMNE": 751,
+    "NHieltD_310": 3170,
+    "BQFtmlfKr0Y": 5318,
+    "4iGNPJgOOIw": 438,
+    "R52eoZr_sWg": 483,
+    "OscK7rdACjc": 856,
+    "ipMtyBpOgSU": 1335,
+    "14eRH7z7lg4": 526,
+    "b5d5j3CW6Vo": 658,
+    "jD81VUqcRBE": 492,
+    "WLNGleSSh2M": 308,
+    "EiE_1wigCRU": 293,
+    "RjpYd6R5msg": 1433,
+    "qTNHdnxHd-o": 181,
+    "w_LFCopstUk": 547,
     "vVI-M39MZdw": 375,
-    "1HMqnlELzD0": 418,
-    "_LnW2izFevI": 1499,
-    "P6edqId1N48": 1073,
-    "pp6rCjdzHGQ": 776,
-    "CdCnEwtuaTU": 372,
-    "a5aqL5txrP4": 291,
-    "aWsW8rvsOaA": 659,
-    "a5tzxtVzXYU": 669,
-    "XVpZmQAFfzc": 317,
-    "MMuJmgU8GlQ": 382,
-    "wZHXz2-zb2c": 639,
-    "1h9VhrDV7FQ": 205,
-    "oKJWZWpypQw": null,
-    "p9QhzFX-FgE": 90
+    "1HMqnlELzD0": 421,
+    "_LnW2izFevI": 1508,
+    "P6edqId1N48": 1098,
+    "pp6rCjdzHGQ": 803,
+    "CdCnEwtuaTU": 396,
+    "a5aqL5txrP4": 313,
+    "aWsW8rvsOaA": 693,
+    "a5tzxtVzXYU": 719,
+    "XVpZmQAFfzc": 346,
+    "MMuJmgU8GlQ": 430,
+    "wZHXz2-zb2c": 978,
+    "1h9VhrDV7FQ": 299,
+    "oKJWZWpypQw": 111,
+    "p9QhzFX-FgE": 164,
+    "L1XCWXd6a-s": 5
 };
 
-LIBRERIA_MULTITRACKS.sort((a, b) =>
-    (VISTAS_YOUTUBE_MULTITRACKS[b.ytId] === null ? -1 : VISTAS_YOUTUBE_MULTITRACKS[b.ytId]) -
-    (VISTAS_YOUTUBE_MULTITRACKS[a.ytId] === null ? -1 : VISTAS_YOUTUBE_MULTITRACKS[a.ytId])
-);
+// MEDLEY MADIEL LARA va destacado primero; el resto conserva el orden descendente por vistas.
+LIBRERIA_MULTITRACKS.sort((a, b) => {
+    const madielDestacadoA = a.id === "medley-madiel-lara";
+    const madielDestacadoB = b.id === "medley-madiel-lara";
+    if (madielDestacadoA || madielDestacadoB) {
+        return madielDestacadoA === madielDestacadoB ? 0 : madielDestacadoA ? -1 : 1;
+    }
+
+    const vistasA = VISTAS_YOUTUBE_MULTITRACKS[a.ytId];
+    const vistasB = VISTAS_YOUTUBE_MULTITRACKS[b.ytId];
+    if (vistasA == null) return vistasB == null ? 0 : 1;
+    if (vistasB == null) return -1;
+    return vistasB - vistasA;
+});
 
 function generarSlugMultitrack(titulo) {
     return titulo.normalize("NFD")
