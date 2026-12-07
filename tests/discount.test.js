@@ -56,6 +56,23 @@ function assert(actual, expected, name) {
     if (actual !== expected) throw new Error(`${name}: esperado ${expected}, recibido ${actual}`);
 }
 
+const deFiesta = context.LIBRERIA_MULTITRACKS.find(track => track.id === "de-fiesta");
+assert(Boolean(deFiesta), true, "DE FIESTA está disponible en el catálogo");
+assert(deFiesta.titulo, "DE FIESTA", "Título de DE FIESTA");
+assert(deFiesta.artista, "ALEX ZURDO", "Artista de DE FIESTA");
+assert(deFiesta.precio, 19.99, "Precio de DE FIESTA");
+assert(deFiesta.acorde, "C", "Acorde de DE FIESTA");
+assert(deFiesta.tempo, "140 bpm", "Tempo de DE FIESTA");
+assert(deFiesta.cantidadTracks, 15, "Cantidad corregida de tracks de DE FIESTA");
+assert(deFiesta.pesoTrack, "90 Mb", "Peso por track de DE FIESTA");
+assert(deFiesta.distribucion, "Empaquetado .ZIP", "Formato de DE FIESTA");
+assert(deFiesta.ytId, "80YtO7VCg60", "Video de YouTube de DE FIESTA");
+assert(deFiesta.gumroadUrl, "https://beltsasar.gumroad.com/l/defiestaLord?wanted=true", "Compra Gumroad de DE FIESTA");
+assert(JSON.stringify(deFiesta.stems), JSON.stringify([
+    "AC", "Bass", "Acordeon", "Arp", "Brass", "Click Track", "Drums Live", "EG",
+    "Fx", "Guia", "Lead", "Loop", "Pad", "Piano", "Synth"
+]), "Lista exacta de los 15 tracks de DE FIESTA");
+
 const fechaActiva = new Date(2026, 11, 1);
 const fechaInactiva = new Date(2026, 11, 8);
 
