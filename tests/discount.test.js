@@ -7,6 +7,8 @@ const source = fs.readFileSync(storePath, "utf8");
 const cartHtml = fs.readFileSync(path.join(__dirname, "..", "carrito.html"), "utf8");
 const catalogHtml = fs.readFileSync(path.join(__dirname, "..", "multitracks.html"), "utf8");
 const detailHtml = fs.readFileSync(path.join(__dirname, "..", "track-details.html"), "utf8");
+const coursesHtml = fs.readFileSync(path.join(__dirname, "..", "cursos.html"), "utf8");
+const paymentRouter = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "payment-router.js"), "utf8");
 
 const storage = new Map();
 const elementos = new Map();
@@ -71,6 +73,17 @@ assert(deFiesta.ytId, "80YtO7VCg60", "Video de YouTube de DE FIESTA");
 assert(deFiesta.gumroadUrl, undefined, "DE FIESTA no conserva enlace de pago directo");
 assert(context.LIBRERIA_MULTITRACKS.every(track => !track.gumroadUrl), true,
     "Ningún producto conserva una opción de pago Gumroad");
+assert(context.LIBRERIA_MULTITRACKS.every(track => Number.isFinite(track.precio) && track.precio > 0), true,
+    "Todos los multitracks disponibles conservan un precio válido");
+const paginasYFlujosCompra = fs.readdirSync(path.join(__dirname, ".."))
+    .filter(nombre => nombre.endsWith(".html"))
+    .map(nombre => fs.readFileSync(path.join(__dirname, "..", nombre), "utf8"));
+const scriptsNavegador = fs.readdirSync(path.join(__dirname, "..", "assets", "js"))
+    .filter(nombre => nombre.endsWith(".js"))
+    .map(nombre => fs.readFileSync(path.join(__dirname, "..", "assets", "js", nombre), "utf8"));
+const fuentesCheckout = [...paginasYFlujosCompra, ...scriptsNavegador, paymentRouter].join("\n");
+assert(/https?:\/\/(?:www\.)?gumroad\.com|https?:\/\/gum\.co/i.test(fuentesCheckout), false,
+    "No queda ningún enlace de checkout Gumroad en páginas ni flujos de compra");
 assert(JSON.stringify(deFiesta.stems), JSON.stringify([
     "AC", "Bass", "Acordeon", "Arp", "Brass", "Click Track", "Drums Live", "EG",
     "Fx", "Guia", "Lead", "Loop", "Pad", "Piano", "Synth"
@@ -86,6 +99,10 @@ assert(cartHtml.includes("<strong>PAGAR CON OTRO MÉTODO</strong></span></label>
 assert(cartHtml.includes('value="card-paypal" checked'), true, "Tarjeta/PayPal es la opción inicial");
 assert(cartHtml.includes('id="card-payment-whatsapp-link" class="button small cart-card-payment-button"'), true,
     "La opción de tarjeta/PayPal conserva el botón de compra");
+assert(detailHtml.includes('id="btn-add-to-cart-action"'), true,
+    "La ficha de multitrack conserva el CTA que inicia la compra");
+assert(source.includes('btnCarrito.addEventListener("click", () => añadirAlCarritoLocal(track.id'), true,
+    "El CTA de cada ficha agrega el producto validado al carrito");
 assert(cartHtml.includes(">COMPRAR AHORA</a>"), true, "El botón conserva su etiqueta previa");
 assert(cartHtml.includes('target="_blank" rel="noopener noreferrer"'), true,
     "El botón abre WhatsApp en una pestaña protegida");
@@ -243,5 +260,34 @@ opcionPagoSeleccionada = "other";
 context.actualizarResumenSolicitudManual();
 assert(elementos.get("card-payment-panel").style.display, "none",
     "El panel de tarjeta/PayPal se oculta al elegir otro método");
+
+context.lanzarNotificacionPremium = () => {};
+for (const track of context.LIBRERIA_MULTITRACKS) {
+    storage.set("onlylord_cart", "[]");
+    context.añadirAlCarritoLocal(track.id, track.titulo, "Multitrack Premium", track.precio);
+    const carritoAgregado = JSON.parse(storage.get("onlylord_cart"));
+    assert(carritoAgregado.length, 1, `${track.titulo}: la ficha agrega el producto al carrito`);
+    assert(carritoAgregado[0].id, track.id, `${track.titulo}: el carrito conserva el ID correcto`);
+    assert(carritoAgregado[0].cantidad, 1, `${track.titulo}: se agrega una unidad`);
+    const solicitud = context.construirResumenCarritoWhatsApp("", fechaInactiva, true);
+    assert(solicitud.includes(`*${track.titulo}* × 1 — $${track.precio.toFixed(2)} USD`), true,
+        `${track.titulo}: la solicitud formal incluye precio y cantidad`);
+    assert(solicitud.includes(`Total a pagar: $${track.precio.toFixed(2)} USD`), true,
+        `${track.titulo}: la solicitud formal incluye el total`);
+}
+
+const linkClases = coursesHtml.match(/<a href="(https:\/\/wa\.me\/59162276138\?text=[^"]+)"[^>]*>\s*<i class="fab fa-whatsapp"><\/i>\s*Reservar Clases<\/a>/);
+assert(Boolean(linkClases), true, "La reserva de clases conserva un CTA directo a WhatsApp");
+assert(linkClases[0].includes('rel="noopener noreferrer"'), true,
+    "El CTA de clases abre WhatsApp con aislamiento de pestaña");
+const mensajeClases = decodeURIComponent(linkClases[1].split("?text=")[1]);
+assert(mensajeClases.includes("Producto/servicio: Clases personalizadas"), true,
+    "La solicitud de clases identifica el servicio");
+assert(mensajeClases.includes("Precio disponible: No publicado; solicito cotización."), true,
+    "La solicitud de clases no inventa un precio");
+assert(mensajeClases.includes("Cantidad: 1") && mensajeClases.includes("Total: Por confirmar"), true,
+    "La solicitud de clases informa cantidad y total pendiente");
+assert(mensajeClases.includes("enlace de pago por tarjeta o PayPal"), true,
+    "La solicitud de clases pide el enlace tras acordar la cotización");
 
 console.log("Comprobaciones focalizadas de descuento y checkout: OK");
