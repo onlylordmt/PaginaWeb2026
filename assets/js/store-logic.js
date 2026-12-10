@@ -172,8 +172,8 @@ function añadirPrecioProducto(contenedor, precioOriginal, fecha = new Date(), f
     }
 }
 
-function formatearPrecioProductoParaMensaje(precioOriginal, fecha = new Date(), cantidad = 1) {
-    const importes = calcularTotalesProductoEnCentavos(precioOriginal, cantidad, true, fecha);
+function formatearPrecioProductoParaMensaje(precioOriginal, fecha = new Date()) {
+    const importes = calcularTotalesProductoEnCentavos(precioOriginal, true, fecha);
     if (importes.descuentoCentavos > 0) {
         return `~${formatearPrecioCheckout(importes.subtotalCentavos / 100)}~ (${formatearPrecioCheckout(importes.totalCentavos / 100)})`;
     }
@@ -191,20 +191,13 @@ function obtenerPrecioItem(item, fecha = new Date()) {
     return obtenerPrecioPromocional(obtenerPrecioOriginalItem(item), fecha);
 }
 
-function obtenerCantidadItem(item) {
-    const valor = Number(item && (item.cantidad ?? item.quantity ?? item.qty));
-    if (!Number.isFinite(valor)) return 1;
-    return Math.max(1, Math.min(99, Math.floor(valor)));
-}
-
-function calcularTotalesProductoEnCentavos(precioOriginal, cantidad, aplicarDescuento, fechaCalculo) {
-    const cantidadSegura = obtenerCantidadItem({ cantidad });
+function calcularTotalesProductoEnCentavos(precioOriginal, aplicarDescuento, fechaCalculo) {
     const precioOriginalCentavos = Math.round(precioOriginal * 100);
     const descuentoUnitarioCentavos = aplicarDescuento && esPromocionBlackFridayActiva(fechaCalculo)
         ? calcularDescuentoUnitarioCentavos(precioOriginalCentavos)
         : 0;
-    const subtotalCentavos = precioOriginalCentavos * cantidadSegura;
-    const descuentoCentavos = descuentoUnitarioCentavos * cantidadSegura;
+    const subtotalCentavos = precioOriginalCentavos;
+    const descuentoCentavos = descuentoUnitarioCentavos;
     return {
         subtotalCentavos,
         descuentoCentavos,
@@ -212,27 +205,15 @@ function calcularTotalesProductoEnCentavos(precioOriginal, cantidad, aplicarDesc
     };
 }
 
-function añadirPrecioProductoConCantidad(contenedor, precioOriginal, cantidad, fecha, formatearPrecio) {
-    const importes = calcularTotalesProductoEnCentavos(precioOriginal, cantidad, true, fecha);
-    if (importes.descuentoCentavos > 0) {
-        contenedor.appendChild(crearDesglosePrecioPromocional(
-            importes.subtotalCentavos / 100,
-            importes.totalCentavos / 100,
-            formatearPrecio
-        ));
-    } else {
-        contenedor.textContent = formatearPrecio(importes.subtotalCentavos / 100);
-    }
-}
-
 function calcularTotalesCarrito(carrito, aplicarDescuento = false, fechaCalculo = new Date()) {
     let subtotalCentavos = 0;
     let descuentoCentavos = 0;
+    const productosProcesados = new Set();
     carrito.forEach(item => {
-        const cantidad = obtenerCantidadItem(item);
+        if (!item || typeof item.id !== "string" || productosProcesados.has(item.id)) return;
+        productosProcesados.add(item.id);
         const importes = calcularTotalesProductoEnCentavos(
             obtenerPrecioOriginalItem(item),
-            cantidad,
             aplicarDescuento,
             fechaCalculo
         );
@@ -558,12 +539,12 @@ function obtenerCarrito() {
         const carrito = JSON.parse(localStorage.getItem("onlylord_cart") || "[]");
         if (!Array.isArray(carrito)) return [];
         const productosDisponibles = new Set(LIBRERIA_MULTITRACKS.map(track => track.id));
-        const cantidades = new Map();
+        const productosIncluidos = new Set();
         carrito.forEach(item => {
-            if (!item || typeof item.id !== "string" || !productosDisponibles.has(item.id)) return;
-            cantidades.set(item.id, Math.min(99, (cantidades.get(item.id) || 0) + obtenerCantidadItem(item)));
+            if (!item || typeof item.id !== "string" || !productosDisponibles.has(item.id) || productosIncluidos.has(item.id)) return;
+            productosIncluidos.add(item.id);
         });
-        const carritoActualizado = Array.from(cantidades, ([id, cantidad]) => ({ id, cantidad }));
+        const carritoActualizado = Array.from(productosIncluidos, id => ({ id }));
         if (JSON.stringify(carritoActualizado) !== JSON.stringify(carrito)) {
             localStorage.setItem("onlylord_cart", JSON.stringify(carritoActualizado));
         }
@@ -574,7 +555,7 @@ function obtenerCarrito() {
 }
 function actualizarContadorMenu() {
     const carrito = obtenerCarrito();
-    const cantidadTotal = carrito.reduce((sum, item) => sum + obtenerCantidadItem(item), 0);
+    const cantidadTotal = carrito.length;
     document.querySelectorAll(".cart-counter-nav").forEach(el => { el.innerText = cantidadTotal; });
 
     document.querySelectorAll("#menu a, .links a").forEach(link => {
@@ -590,12 +571,11 @@ function añadirAlCarritoLocal(id, titulo, categoria, precio) {
         lanzarNotificacionPremium("Este producto no está disponible en el catálogo.");
         return;
     }
-    const existente = carrito.find(item => item.id === id);
-    if (existente) {
-        existente.cantidad = Math.min(99, obtenerCantidadItem(existente) + 1);
-    } else {
-        carrito.push({ id, cantidad: 1 });
+    if (carrito.some(item => item.id === id)) {
+        lanzarNotificacionPremium(`"${titulo}" ya está en el carrito. Solo se permite una unidad por producto.`);
+        return;
     }
+    carrito.push({ id });
     localStorage.setItem("onlylord_cart", JSON.stringify(carrito));
     actualizarContadorMenu();
     lanzarNotificacionPremium(`"${titulo}" añadido al carrito.`);
@@ -648,9 +628,8 @@ function construirResumenCarritoWhatsApp(metodo, fecha = new Date(), solicitarEn
     ].filter(linea => linea !== null);
     const lineasProductos = carrito.map(item => {
         const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
-        const cantidad = obtenerCantidadItem(item);
         return track
-            ? `  - *${track.titulo}* × ${cantidad} — ${formatearPrecioProductoParaMensaje(track.precio, fecha, cantidad)}`
+            ? `  - *${track.titulo}* — ${formatearPrecioProductoParaMensaje(track.precio, fecha)}`
             : "  - *Producto no disponible*";
     });
     const introduccion = solicitarEnlacePago
@@ -704,10 +683,9 @@ function actualizarResumenSolicitudManual() {
         lista.replaceChildren();
         carrito.forEach(item => {
             const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
-            const cantidad = obtenerCantidadItem(item);
             const li = document.createElement("li");
-            li.append(document.createTextNode(track ? `${track.titulo} × ${cantidad} — ` : "Producto no disponible"));
-            if (track) añadirPrecioProductoConCantidad(li, track.precio, cantidad, fechaPrecios, formatearPrecioCheckout);
+            li.append(document.createTextNode(track ? `${track.titulo} — ` : "Producto no disponible"));
+            if (track) añadirPrecioProducto(li, track.precio, fechaPrecios, formatearPrecioCheckout);
             lista.appendChild(li);
         });
     }
@@ -820,7 +798,7 @@ function renderizarPaginaCarrito() {
         const nombre = document.createElement("td");
         const nombreTexto = document.createElement("span");
         nombreTexto.style.cssText = "color:#ffffff;font-weight:700;text-transform:uppercase;font-size:0.9em;letter-spacing:0.05em;";
-        nombreTexto.textContent = track ? `${track.titulo} × ${obtenerCantidadItem(item)}` : "Producto no disponible";
+        nombreTexto.textContent = track ? track.titulo : "Producto no disponible";
         nombre.appendChild(nombreTexto);
 
         const categoria = document.createElement("td");

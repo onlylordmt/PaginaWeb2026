@@ -128,49 +128,46 @@ assert(context.obtenerPrecioPromocional(19.99, fechaInactiva), 19.99, "Producto 
 assert(source.includes("precioOriginal <= 12"), false, "La lógica de oferta no impone un mínimo de $12");
 assert(source.includes("precioOriginalCentavos <= 1200"), false, "El cálculo unitario no impone un mínimo de $12");
 
-let importes = context.calcularTotalesProductoEnCentavos(9.99, 2, true, fechaActiva);
-assert(importes.subtotalCentavos, 1998, "Subtotal barato de dos unidades en centavos");
-assert(importes.descuentoCentavos, 600, "Descuento barato por unidad y cantidad en centavos");
-assert(importes.totalCentavos, 1398, "Total barato promocional en centavos");
-importes = context.calcularTotalesProductoEnCentavos(12, 2, true, fechaActiva);
-assert(importes.descuentoCentavos, 720, "Descuento para dos unidades de $12 en centavos");
-assert(importes.totalCentavos, 1680, "Total de dos unidades de $12 en centavos");
-importes = context.calcularTotalesProductoEnCentavos(12, 2, true, fechaInactiva);
-assert(importes.descuentoCentavos, 0, "Sin descuento de $12 fuera de vigencia");
+let importes = context.calcularTotalesProductoEnCentavos(9.99, true, fechaActiva);
+assert(importes.subtotalCentavos, 999, "Subtotal de una unidad en centavos");
+assert(importes.descuentoCentavos, 300, "Descuento de una unidad en centavos");
+assert(importes.totalCentavos, 699, "Total promocional de una unidad en centavos");
+importes = context.calcularTotalesProductoEnCentavos(12, true, fechaActiva);
+assert(importes.descuentoCentavos, 360, "Descuento de una unidad de $12 en centavos");
+assert(importes.totalCentavos, 840, "Total de una unidad de $12 en centavos");
+importes = context.calcularTotalesProductoEnCentavos(12, true, fechaInactiva);
+assert(importes.descuentoCentavos, 0, "Sin descuento fuera de vigencia");
 
 let totales = context.calcularTotalesCarrito([
-    { id: "alma-mia", cantidad: 2 }
+    { id: "alma-mia", cantidad: 2 },
+    { id: "alma-mia", qty: 3 }
 ], true, fechaActiva);
-assert(totales.subtotal, 39.98, "Subtotal de dos unidades de $19.99");
-assert(totales.descuento, 12, "Descuento unitario redondeado para cada una de dos unidades");
-assert(totales.total, 27.98, "Total de dos unidades sin doble descuento");
+assert(totales.subtotal, 19.99, "El cálculo cuenta una sola compra por producto");
+assert(totales.descuento, 6, "El descuento se aplica una vez por producto");
+assert(totales.total, 13.99, "Total promocional de una sola unidad");
 
 totales = context.calcularTotalesCarrito([
     { id: "alma-mia", cantidad: 2 }
 ], true, fechaInactiva);
-assert(totales.descuento, 0, "Descuento cero fuera de vigencia para dos unidades");
-assert(totales.total, 39.98, "Total original fuera de vigencia");
+assert(totales.descuento, 0, "Descuento cero fuera de vigencia");
+assert(totales.total, 19.99, "El precio fuera de vigencia sigue limitado a una unidad");
 
 totales = context.calcularTotalesCarrito([
     { id: "hay-libertad-remix", cantidad: 2 },
-    { id: "salvador", cantidad: 1 }
+    { id: "hay-libertad-remix", cantidad: 3 },
+    { id: "salvador", cantidad: 4 }
 ], true, fechaActiva);
-assert(totales.subtotal, 37.97, "Subtotal mixto con varias unidades");
-assert(totales.descuento, 7.20, "Descuento por unidad en los productos del carrito");
-assert(totales.total, 30.77, "Total mixto con varias unidades");
+assert(totales.subtotal, 23.98, "El carrito cuenta una unidad de cada producto distinto");
+assert(totales.descuento, 7.20, "Descuento único por producto distinto");
+assert(totales.total, 16.78, "Total mixto con una unidad de cada producto");
 
 totales = context.calcularTotalesCarrito([
     { id: "medley-ii", cantidad: 1 },
     { id: "salvador", cantidad: 1 }
 ], true, fechaActiva);
-assert(totales.descuento, 13.80, "Descuento por unidad en cada producto del carrito");
-assert(totales.total, 32.18, "Total aplica el descuento una sola vez por producto");
-
-totales = context.calcularTotalesCarrito([
-    { id: "salvador", cantidad: 3 }
-], true, fechaActiva);
-assert(totales.descuento, 9, "El producto barato obtiene descuento por cada unidad");
-assert(totales.total, 20.97, "Total barato promocional sin descuento doble");
+assert(totales.subtotal, 35.98, "Subtotal de productos distintos");
+assert(totales.descuento, 10.80, "Descuento una vez en cada producto");
+assert(totales.total, 25.18, "Total de productos distintos con descuento único");
 
 totales = context.calcularTotalesCarrito([
     { id: "hay-libertad-remix", cantidad: 1 }
@@ -189,7 +186,10 @@ function textoCompleto(nodo) {
 });
 elementos.set("cart-payment-method", crearElemento());
 elementos.get("cart-payment-method").value = "";
-storage.set("onlylord_cart", JSON.stringify([{ id: "alma-mia", cantidad: 2 }]));
+storage.set("onlylord_cart", JSON.stringify([
+    { id: "alma-mia", cantidad: 2 },
+    { id: "alma-mia", quantity: 4 }
+]));
 
 const NativeDate = Date;
 class FechaFija extends NativeDate {
@@ -201,10 +201,13 @@ class FechaFija extends NativeDate {
 context.Date = FechaFija;
 context.actualizarResumenSolicitudManual();
 assert(elementos.get("manual-summary-method").textContent, "Por coordinar", "Método manual sin seleccionar");
-assert(elementos.get("manual-summary-subtotal").textContent, "$39.98 USD", "Subtotal del resumen manual");
-assert(elementos.get("manual-summary-total").textContent, "$27.98 USD", "Total del resumen manual");
-assert(textoCompleto(elementos.get("manual-summary-products").children[0]).includes("$39.98 USD($27.98 USD)"), true,
-    "Línea de producto muestra subtotal y precio promocional para dos unidades");
+assert(elementos.get("manual-summary-subtotal").textContent, "$19.99 USD", "Subtotal del resumen manual");
+assert(elementos.get("manual-summary-total").textContent, "$13.99 USD", "Total del resumen manual");
+assert(context.obtenerCarrito().length, 1, "El carrito previo elimina los productos duplicados");
+assert(JSON.parse(storage.get("onlylord_cart"))[0].cantidad, undefined, "El carrito previo elimina la cantidad del producto");
+assert(JSON.parse(storage.get("onlylord_cart"))[0].quantity, undefined, "El carrito previo elimina cantidades alternativas");
+assert(textoCompleto(elementos.get("manual-summary-products").children[0]).includes("ALMA MÍA — $19.99 USD($13.99 USD)"), true,
+    "El resumen manual muestra el producto sin selector ni multiplicador de cantidad");
 
 class FechaFueraVigencia extends NativeDate {
     constructor(...args) {
@@ -214,15 +217,16 @@ class FechaFueraVigencia extends NativeDate {
 }
 context.Date = FechaFueraVigencia;
 context.actualizarResumenSolicitudManual();
-assert(elementos.get("manual-summary-total").textContent, "$39.98 USD", "Total manual original fuera de vigencia");
+assert(elementos.get("manual-summary-total").textContent, "$19.99 USD", "Total manual original fuera de vigencia");
 context.Date = NativeDate;
 
 const mensajeWhatsApp = context.construirResumenCarritoWhatsApp("", fechaActiva);
 assert(mensajeWhatsApp.includes("Método de pago: Por coordinar"), true, "Mensaje con método Por coordinar");
-assert(mensajeWhatsApp.includes("× 2 — ~$39.98 USD~ ($27.98 USD)"), true, "Línea WhatsApp con importe promocional agregado");
-assert(mensajeWhatsApp.includes("Descuento Black Friday (30%): -$12.00 USD"), true,
+assert(mensajeWhatsApp.includes("*ALMA MÍA* — ~$19.99 USD~ ($13.99 USD)"), true, "Línea WhatsApp de producto único");
+assert(mensajeWhatsApp.includes("×"), false, "Mensaje WhatsApp sin multiplicador de cantidad");
+assert(mensajeWhatsApp.includes("Descuento Black Friday (30%): -$6.00 USD"), true,
     "Mensaje conserva el importe de descuento del resumen");
-assert(mensajeWhatsApp.includes("Total a pagar: $27.98 USD"), true, "Mensaje usa el total del resumen");
+assert(mensajeWhatsApp.includes("Total a pagar: $13.99 USD"), true, "Mensaje usa el total del resumen");
 
 const mensajeEnlacePago = context.construirResumenCarritoWhatsApp("", fechaActiva, true);
 assert(mensajeEnlacePago.startsWith("Estimado equipo de ONLY LORD:"), true,
@@ -233,14 +237,14 @@ assert(mensajeEnlacePago.indexOf("enlace de pago para completar") < mensajeEnlac
     "La solicitud precede al resumen de compra");
 assert(mensajeEnlacePago.includes("• Productos:"), true, "El resumen de enlace enumera los productos");
 assert(mensajeEnlacePago.includes("• Totales:"), true, "El resumen de enlace incluye el detalle de totales");
-assert(mensajeEnlacePago.includes("ALMA MÍA × 2 — ~$39.98 USD~ ($27.98 USD)"), true,
-    "El enlace incluye nombre, cantidad y precio dinámico con promoción");
-assert(mensajeEnlacePago.includes("Total a pagar: $27.98 USD"), true,
+assert(mensajeEnlacePago.includes("*ALMA MÍA* — ~$19.99 USD~ ($13.99 USD)"), true,
+    "El enlace incluye producto único y precio dinámico con promoción");
+assert(mensajeEnlacePago.includes("Total a pagar: $13.99 USD"), true,
     "El enlace incluye el total calculado con la lógica existente");
 const mensajeEnlaceSinOferta = context.construirResumenCarritoWhatsApp("", fechaInactiva, true);
 assert(mensajeEnlaceSinOferta.includes("Descuento de oferta (no aplicable en esta fecha)"), false,
     "El resumen sin promoción no incluye una línea de descuento confusa");
-assert(mensajeEnlaceSinOferta.includes("Total a pagar: $39.98 USD"), true,
+assert(mensajeEnlaceSinOferta.includes("Total a pagar: $19.99 USD"), true,
     "El resumen sin promoción conserva el total normal");
 const urlEnlacePago = context.construirUrlSolicitudEnlacePago(fechaActiva);
 assert(urlEnlacePago.startsWith("https://wa.me/59162276138?text="), true,
@@ -265,13 +269,15 @@ context.lanzarNotificacionPremium = () => {};
 for (const track of context.LIBRERIA_MULTITRACKS) {
     storage.set("onlylord_cart", "[]");
     context.añadirAlCarritoLocal(track.id, track.titulo, "Multitrack Premium", track.precio);
+    context.añadirAlCarritoLocal(track.id, track.titulo, "Multitrack Premium", track.precio);
     const carritoAgregado = JSON.parse(storage.get("onlylord_cart"));
     assert(carritoAgregado.length, 1, `${track.titulo}: la ficha agrega el producto al carrito`);
     assert(carritoAgregado[0].id, track.id, `${track.titulo}: el carrito conserva el ID correcto`);
-    assert(carritoAgregado[0].cantidad, 1, `${track.titulo}: se agrega una unidad`);
+    assert(carritoAgregado[0].cantidad, undefined, `${track.titulo}: el producto se guarda sin cantidad configurable`);
     const solicitud = context.construirResumenCarritoWhatsApp("", fechaInactiva, true);
-    assert(solicitud.includes(`*${track.titulo}* × 1 — $${track.precio.toFixed(2)} USD`), true,
-        `${track.titulo}: la solicitud formal incluye precio y cantidad`);
+    assert(solicitud.includes(`*${track.titulo}* — $${track.precio.toFixed(2)} USD`), true,
+        `${track.titulo}: la solicitud formal incluye precio sin multiplicador`);
+    assert(solicitud.includes("×"), false, `${track.titulo}: la solicitud no incluye cantidad`);
     assert(solicitud.includes(`Total a pagar: $${track.precio.toFixed(2)} USD`), true,
         `${track.titulo}: la solicitud formal incluye el total`);
 }
