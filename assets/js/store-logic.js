@@ -14,41 +14,41 @@ const PLAYLIST_CURSOS_YT = "https://youtube.com/playlist?list=PLWw6Mm4O7Oz0&si=h
 const PLAYLIST_MULTITRACKS_GRATIS_YT = "https://youtube.com/playlist?list=PLCxE4itUOy5CQJ_Qdf617buH2ZrT6sWKA&si=XgAgkO-yx8VmDD70";
 
 const LIBRERIA_MULTITRACKS = [
-    { id: "alma-mia", titulo: "ALMA MÍA", artista: "DENICHER POL", precio: 19.99, ytId: "4TulfAu8AeU", gumroadUrl: "https://beltsasar.gumroad.com/l/almamiaLord?wanted=true", acorde: "Fa Mayor", tempo: "130 bpm", cantidadTracks: 17, pesoTrack: "192 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "orquestal", "piano", "strings"], stems: ["Arp Strings", "Arp", "Bass", "Bells", "Brass cinematic", "Click Track", "Drums Live", "EG AC", "EG", "Fx", "Guia", "Pad", "Piano", "Strings Bass", "Strings", "Violines 1 y 2"] },
-    { id: "cantaremos", titulo: "CANTAREMOS DE TU GRAN AMOR", artista: "BARAK / ONLY LORD", precio: 19.99, ytId: "QQS3hc00RK4", gumroadUrl: "https://beltsasar.gumroad.com/l/cantamorLord?wanted=true", acorde: "Sol Menor", tempo: "142 bpm", cantidadTracks: 20, pesoTrack: "79.3 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "adoracion", "live", "brass"], stems: ["Arp 1 y 2", "Bass", "Brass", "Click Track", "Drop", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Lead 1 y 2", "Loop", "Pads", "Pluck", "Synth", "Synth Bass", "Vox 1 y 2"] },
-    { id: "en-los-montes", titulo: "EN LOS MONTES LEGADO", artista: "MARCOS WITT", precio: 19.99, ytId: "zGiTsZVtQ9A", gumroadUrl: "https://beltsasar.gumroad.com/l/monteslegadoLord?wanted=true", acorde: "Re Menor", tempo: "116 bpm", cantidadTracks: 26, pesoTrack: "102 Mb", distribucion: "Empaquetado .ZIP", tags: ["clasico", "rock", "worship", "brass"], stems: ["Arp Bells", "Bass", "Clap", "Click Track", "Drop 1 y 2", "Drums Live", "Dubstep Drop", "EG 1, 2 y 3", "Fx", "Guia", "Metales", "Pads", "Percusion", "Pluck 1, 2 y 3", "Synth 1, 2 y 3", "Synth Bass 1 y 2", "Vox"] },
-    { id: "hay-libertad-remix", titulo: "HAY LIBERTAD REMIX", artista: "ART AGUILERA / ONLY LORD", precio: 13.99, ytId: "9h0NwcsWMNE", gumroadUrl: "https://beltsasar.gumroad.com/l/haylibertadremixLord?wanted=true", acorde: "Re Menor", tempo: "150 bpm", cantidadTracks: 22, pesoTrack: "67 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "edm", "electro", "dance"], stems: ["Arp", "Bass", "Click Track", "Coros", "Drums Live", "EG 1 y 2", "EG AC", "Fx", "Guia", "Keys", "Pad 1 y 2", "Lead 1 y 2", "Piano", "Pluck", "Synth", "Synth Bass", "Vox"] },
-    { id: "intro-lion", titulo: "INTRO LION", artista: "BRANDON LAKE", precio: 19.99, ytId: "NHieltD_310", gumroadUrl: "https://beltsasar.gumroad.com/l/introlionLord?wanted=true", acorde: "Re Menor", tempo: "134 bpm", cantidadTracks: 15, pesoTrack: "28 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "synth", "live"], stems: ["AC", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys 1, 2 y 3", "Loop y Fx", "Piano", "Synth Bass 1 y 2", "Vox"] },
-    { id: "intro-bautizados-en-fuego", titulo: "INTRO + BAUTIZADOS EN FUEGO", artista: "MONTE SANTO", precio: 19.99, ytId: "BQFtmlfKr0Y", gumroadUrl: "https://beltsasar.gumroad.com/l/introbautizadosLord?wanted=true", acorde: "Re Mayor", tempo: "134 bpm", cantidadTracks: 15, pesoTrack: "22 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "monte santo", "live"], stems: ["Bass", "Click Track", "Drums", "EG 1, 2 y 3", "Guia", "Keys 1 y 2", "Loop y Fx", "Pad", "Percusion", "Piano", "Strings"] },
-    { id: "medley-ii", titulo: "MEDLEY II", artista: "AG MUSIC", precio: 35.99, ytId: "4iGNPJgOOIw", gumroadUrl: "https://beltsasar.gumroad.com/l/ag2?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 20, pesoTrack: "171 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "ag music"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1, 2 y 3", "EG Amb", "EG Clean", "EG Mute", "Guia", "Keys", "Loop", "Organ", "Piano", "Pluck", "Strings", "Synth", "Voz"] },
-    { id: "medley-celebra-victorioso", titulo: "MEDLEY CELEBRA VICTORIOSO", artista: "BRIMMER / ONLY LORD", precio: 33.99, ytId: "R52eoZr_sWg", gumroadUrl: "https://beltsasar.gumroad.com/l/ketcvn?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 23, pesoTrack: "232 Mb", tags: ["medley", "victorioso", "brimmer"], stems: ["Bass", "Brass", "Click Track", "Drums Live", "EG 1 - 6", "Fx", "Keys 1, 2, 3 y 4", "Guia", "Loop y Percusion", "Pad", "Piano", "Pluck", "Synth Lead", "Synth Bass", "Violin"] },
-    { id: "estoy-convencido", titulo: "ESTOY CONVENCIDO", artista: "AVERLY MORRILLO / WORSHIP BAND LIVE", precio: 13.99, ytId: "OscK7rdACjc", gumroadUrl: "https://beltsasar.gumroad.com/l/estoyconvLord?wanted=true", acorde: "Mi Mayor", tempo: "127 bpm · 6/4", cantidadTracks: 16, pesoTrack: "75 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "live", "averly morillo"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG", "EG AC", "Fx", "Keys", "Guia", "Pad 1 y 2", "Piano", "Strings", "Synth 1 y 2"] },
-    { id: "venga-tu-reino", titulo: "VENGA TU REINO", artista: "HILLSONG / ONLY LORD", precio: 13.99, ytId: "ipMtyBpOgSU", ytStart: 6, gumroadUrl: "https://beltsasar.gumroad.com/l/ventureinoLord?wanted=true", acorde: "Si Menor", tempo: "150 bpm", cantidadTracks: 15, pesoTrack: "75 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "hillsong", "live", "strings"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Keys", "Guia", "Piano", "Strings", "Synth Bass", "Voz", "Vox"] },
-    { id: "intro-nuestro-dios", titulo: "INTRO + NUESTRO DIOS", artista: "MARCO BARRIENTOS", precio: 19.99, ytId: "14eRH7z7lg4", ytStart: 69, gumroadUrl: "https://beltsasar.gumroad.com/l/intrombLord?wanted=true", acorde: "Sol Menor", tempo: "144 bpm", cantidadTracks: 17, pesoTrack: "105 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "marco barrientos"], stems: ["Arp 1 y 2", "Bass", "Bells", "Click Track", "Drums Live", "EG 1, 2 y 3", "Fx", "Guia", "Keys", "Loop", "Pad 1 y 2", "Synth Bass", "Synth"] },
-    { id: "salmos-133", titulo: "SALMOS 133 / SOBRENATURAL", artista: "NEW WINE", precio: 25.99, ytId: "b5d5j3CW6Vo", gumroadUrl: "https://beltsasar.gumroad.com/l/NW1Lord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 17, pesoTrack: "96 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "medley", "brass", "live"], stems: ["AC", "Bass", "Brass", "Click Track", "Coros", "Drums Live", "EG", "Guiro", "Guia", "Keys 1 y 2", "Percusion", "Piano", "Sax", "Trompetas", "Voz"] },
-    { id: "padre-bueno", titulo: "PADRE BUENO", artista: "ALEX MARQUEZ", precio: 19.99, ytId: "jD81VUqcRBE", gumroadUrl: "https://beltsasar.gumroad.com/l/padrebuenoLord?wanted=true", acorde: "Sol Mayor", tempo: "132 bpm", cantidadTracks: 17, pesoTrack: "200 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "alex marquez", "orquestal"], stems: ["Arp", "Bass", "Bells", "Cello", "Choir", "Click Track", "Drums Live", "EG", "EG AC", "EG Mute", "Guia", "Fx", "Keys", "Pad 1 y 2", "Piano", "Violines"] },
-    { id: "remolino", titulo: "REMOLINO", artista: "NEW WINE", precio: 19.99, ytId: "WLNGleSSh2M", gumroadUrl: "https://beltsasar.gumroad.com/l/remoLord?wanted=true", acorde: "Sol Menor", tempo: "172 bpm", cantidadTracks: 14, pesoTrack: "56 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "jubilo", "brass", "live"], stems: ["Brass", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "EG AC", "Fx", "Guia", "Keys", "Lead", "Loop", "Pluck", "Strings"] },
-    { id: "salmos-99", titulo: "SALMOS 99", artista: "NEW WINE", precio: 19.99, ytId: "EiE_1wigCRU", gumroadUrl: "https://beltsasar.gumroad.com/l/slm99Lord?wanted=true", acorde: "La Menor", tempo: "135 bpm", cantidadTracks: 11, pesoTrack: "52 Mb", tags: ["worship", "brass", "live", "piano"], stems: ["Brass", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Lead", "Percusion", "Piano"] },
-    { id: "intro-tu-hijo-soy", titulo: "INTRO TU HIJO SOY", artista: "BARAK LIVE / DAVID NOLASCO", precio: 19.99, ytId: "RjpYd6R5msg", ytStart: 89, gumroadUrl: "https://beltsasar.gumroad.com/l/introhijoLord?wanted=true", acorde: "Fa# Menor", tempo: "134 bpm", cantidadTracks: 26, pesoTrack: "162 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "barak", "live"], stems: ["Alto 1 y 2", "Arp 1 y 2", "BGVS 1 y 2", "Choir", "Click Track", "Drums Live", "EG 1, 2 y 3", "Guia", "Keys 1 - 4", "Organ", "Percusion", "Piano", "Synth Bass 1 y 2", "Synth Orq", "Tenor", "Vox Fx 1 y 2"] },
-    { id: "salvador", titulo: "SALVADOR", artista: "LA HORMIGA", precio: 9.99, ytId: "qTNHdnxHd-o", gumroadUrl: "https://beltsasar.gumroad.com/l/hormLord?wanted=true", acorde: "Sol Menor", tempo: "118 bpm", cantidadTracks: 12, pesoTrack: "45 Mb", distribucion: "Empaquetado .ZIP", tags: ["rock", "worship", "organ", "live"], stems: ["Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Organ", "Fx", "Voz", "Loop"] },
-    { id: "lo-que-dios-dice", titulo: "LO QUE DIOS DICE QUE SOY", artista: "ADORACIÓN IGLESIA CRISTIANA", precio: 19.99, ytId: "w_LFCopstUk", gumroadUrl: "https://beltsasar.gumroad.com/l/lqddqsLord?wanted=true", acorde: "Fa# Mayor", tempo: "105 bpm", cantidadTracks: 12, pesoTrack: "61 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "soft", "strings", "piano"], stems: ["Arp", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Loop", "Piano", "Strings", "Voz"] },
-    { id: "con-poder", titulo: "CON PODER", artista: "BARAK LIVE / DAVID NOLASCO", precio: 9.99, ytId: "vVI-M39MZdw", ytStart: 35, gumroadUrl: "https://beltsasar.gumroad.com/l/conpoderLord?wanted=true", acorde: "Si Menor", tempo: "75 bpm", cantidadTracks: 18, pesoTrack: "51 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "live", "rock", "pads"], stems: ["Bass", "Arp", "BGVS", "Click Track", "Drums Live", "EG 1 - 6", "Guia", "Fx", "Keys", "Piano", "Pad", "Voz"] },
-    { id: "hosanna-remix", titulo: "HOSANNA REMIX", artista: "MARCOS BARRIENTOS", precio: 9.99, ytId: "1HMqnlELzD0", gumroadUrl: "https://beltsasar.gumroad.com/l/hosannaLord?wanted=true", acorde: "Si Menor", tempo: "146 bpm", cantidadTracks: 21, pesoTrack: "98 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "worship", "edm", "live"], stems: ["Bass", "Arp", "BGVS", "Click Track", "Drums Live", "EG 1 - 4", "Guia", "Fx", "Keys", "Loop", "Piano", "Pad 1 y 2", "Strings", "Synth 1 - 4", "Voz"] },
-    { id: "fiesta-en-el-desierto-remix", titulo: "FIESTA EN EL DESIERTO REMIX", artista: "MONTE SANTO / WORSHIP BAND LIVE / ARTURY PEPPER", precio: 13.99, ytId: "_LnW2izFevI", ytStart: 6, gumroadUrl: "https://beltsasar.gumroad.com/l/fdLord?wanted=true", acorde: "Do# Menor", tempo: "125–140 bpm", cantidadTracks: 27, pesoTrack: "76 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "worship", "monte santo", "live"], stems: ["Bass", "Bells", "Arp", "BGVS", "Click Track", "Choir 1 y 2", "Drums Live", "EG 1 - 5", "Guia", "Fx", "Keys 1 - 3", "Loop", "Piano", "Pad 1 y 2", "Strings", "Synth 1 - 4", "Voz"] },
-    { id: "intro-yeshua-hamashiaj", titulo: "INTRO + YESHUA HAMASHIAJ", artista: "MONTE SANTO EN CONCIERTO", precio: 19.99, ytId: "P6edqId1N48", gumroadUrl: "https://beltsasar.gumroad.com/l/yehamLord?wanted=true", acorde: "Mib Menor", tempo: "140 bpm", cantidadTracks: 15, pesoTrack: "83 Mb", distribucion: "Empaquetado .ZIP", sampleRate: "44.1 kHz", formatoAudio: "WAV (Linear PCM)", profundidadBits: "24-Bit Stereo", tags: ["intro", "worship", "live", "monte santo"], stems: ["AC", "Bass", "Choir", "Click Track", "Drums Live", "EG 1 - 4", "Guia", "Fx & Loop", "Keys 1 y 2", "Orq", "Piano"] },
-    { id: "medley-eres-fiel-ag", titulo: "MEDLEY ERES FIEL", artista: "AG MUSIC", precio: 35.99, ytId: "pp6rCjdzHGQ", gumroadUrl: "https://beltsasar.gumroad.com/l/MedleyAGMusicLord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 18, pesoTrack: "193 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "guitarras", "mix"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Fx & Loop", "Keys 1 y 2", "Lead", "Pad", "Piano", "Synth Bass", "Vox", "Voz Guia"] },
-    { id: "mix-naciones", titulo: "MIX NACIONES", artista: "NEW WINE", precio: 19.99, ytId: "CdCnEwtuaTU", gumroadUrl: "https://beltsasar.gumroad.com/l/nacionmixLord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "160 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "brass", "live"], stems: ["Arp", "Acordeon", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "EG AC", "Guia", "Pad", "Percussion", "Piano", "Sax", "Violin"] },
-    { id: "con-toda-mi-alma-comando-gaf", titulo: "CON TODA MI ALMA / CON TODA MI VIDA", artista: "COMANDO GAF", precio: 19.99, ytId: "a5aqL5txrP4", ytStart: 3, gumroadUrl: "https://beltsasar.gumroad.com/l/ccf1Lord?wanted=true", acorde: "Re menor", tempo: "155 bpm", cantidadTracks: 11, pesoTrack: "57 Mb", distribucion: "Empaquetado .ZIP", tags: ["comando gaf", "worship", "horns", "synth"], stems: ["Arp", "Bass", "Horns", "Click Track", "Drums Live", "EG 1", "EG 2", "Guia", "Fx & Drop", "Synth", "Synth bass"] },
-    { id: "bye-bye-pa-que-preguntan", titulo: "BYE BYE / PA'QUE PREGUNTAN", artista: "ALEX ZURDO", precio: 15.99, ytId: "aWsW8rvsOaA", ytStart: 90, gumroadUrl: "https://beltsasar.gumroad.com/l/AZ1?wanted=true", acorde: "Variable", tempo: "95–97 bpm", cantidadTracks: 13, pesoTrack: "74 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "rap", "synth"], stems: ["Click Track", "Drums Live", "EG Sample", "Loop", "Guia", "Pad", "Pluck", "Piano", "Rodhes", "Synth Bass", "Synth Fx", "Synth Sample", "Voz Guia"] },
-    { id: "intro-25-anos-miel-san-marcos", titulo: "INTRO 25 AÑOS", artista: "MIEL SAN MARCOS", precio: 19.99, ytId: "a5tzxtVzXYU", gumroadUrl: "https://beltsasar.gumroad.com/l/intromsm25Lord?wanted=true", acorde: "Re", tempo: "75 bpm", cantidadTracks: 14, pesoTrack: "31 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "miel san marcos"], stems: ["Acustic", "Arp", "Click Track", "Drums Live", "EG Amb", "EG", "Fx", "Guia", "Loop", "Pads", "Percusion", "Piano", "Strings", "Synth Bass"] },
-    { id: "no-cuenten-conmigo", titulo: "NO CUENTEN CONMIGO", artista: "ALEX ZURDO", precio: 14.99, ytId: "XVpZmQAFfzc", gumroadUrl: "https://beltsasar.gumroad.com/l/az2Lord?wanted=true", acorde: "F#m", tempo: "120 bpm", cantidadTracks: 18, pesoTrack: "66 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "worship"], stems: ["Acordeon", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Guitar Sample", "Loop", "Orchesta", "Percusion", "Piano", "Pad", "Percussion", "Pluck", "Synth Sample", "Synth Bass"] },
-    { id: "intro-vida-tu-me-das", titulo: "INTRO VIDA TÚ ME DAS", artista: "LAKEWOOD", precio: 25.99, ytId: "MMuJmgU8GlQ", ytStart: 3, gumroadUrl: "https://beltsasar.gumroad.com/l/introlakewoodLord?wanted=true", acorde: "Bm", tempo: "Variable", cantidadTracks: 19, pesoTrack: "100 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "lakewood"], stems: ["Arp", "Bass", "Click Track", "Drums Live", "EG 1, 2 y Live", "Fx", "Guia", "Keys 1, 2 y 3", "Lead", "Piano", "Pad", "Pluck", "Synth Bass", "Vox y Vox Sample"] },
-    { id: "intro-lo-mio-no-pasa", titulo: "INTRO LO MÍO NO PASA", artista: "ALEX ZURDO", precio: 25.99, ytId: "wZHXz2-zb2c", gumroadUrl: "https://beltsasar.gumroad.com/l/AZ3Lord?wanted=true", acorde: "C#", tempo: "110 bpm", cantidadTracks: 21, pesoTrack: "87 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "alex zurdo", "urbano"], stems: ["Acordeon", "Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guia", "Guitar Sample", "Hit Orq", "Keys 1 y 2", "Lead 1 y 2", "Piano Live", "Organ", "Pad", "Percussion", "Pluck", "Synth Bass", "Synth", "Vox Sample"] },
-    { id: "de-fiesta", titulo: "DE FIESTA", artista: "ALEX ZURDO", precio: 19.99, ytId: "80YtO7VCg60", gumroadUrl: "https://beltsasar.gumroad.com/l/defiestaLord?wanted=true", acorde: "C", tempo: "140 bpm", cantidadTracks: 15, pesoTrack: "90 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "fiesta", "synth"], stems: ["AC", "Bass", "Acordeon", "Arp", "Brass", "Click Track", "Drums Live", "EG", "Fx", "Guia", "Lead", "Loop", "Pad", "Piano", "Synth"] },
-    { id: "cantos-de-liberacion-en-unidad", titulo: "CANTOS DE LIBERACIÓN & EN UNIDAD", artista: "GENESIS CAMPOS", precio: 25.99, ytId: "1h9VhrDV7FQ", gumroadUrl: "https://beltsasar.gumroad.com/l/gencLord?wanted=true", acorde: "Cm", tempo: "155 bpm", cantidadTracks: 15, pesoTrack: "104 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "genesis campos", "medley"], stems: ["Acordeon", "AC", "Bass Live", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines", "Sinfonia"] },
-    { id: "medley-danza-de-amor", titulo: "MEDLEY DANZA DE AMOR", artista: "CCINT", precio: 9.99, ytId: "oKJWZWpypQw", gumroadUrl: "https://beltsasar.gumroad.com/l/hqgox?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 13, pesoTrack: "166 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "ccint"], stems: ["Bass Live", "Click Track", "Drums Live", "EG", "Organ", "Guia", "Piano", "Percussion", "Seccion Metales", "Seccion Violines"] },
-    { id: "mix-genesis-campos", titulo: "MIX GENESIS CAMPOS", artista: "GENESIS CAMPOS", precio: 19.99, ytId: "p9QhzFX-FgE", gumroadUrl: "https://beltsasar.gumroad.com/l/mixgc4Lord?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "204 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "genesis campos", "worship"], stems: ["Acordeon", "AC", "Bass Live", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Mandolin", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines"] },
-    { id: "medley-madiel-lara", titulo: "MEDLEY MADIEL LARA", artista: "MADIEL LARA DRUMCAM", precio: 59.99, ytId: "L1XCWXd6a-s", gumroadUrl: "https://beltsasar.gumroad.com/l/madiellaraLORD?wanted=true", acorde: "Variable", tempo: "Variable", cantidadTracks: 17, pesoTrack: "140 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "madiel lara", "drumcam"], stems: ["Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guitar Live", "Guia", "Hit Orq", "Keys 1 y 2", "Loop", "Pad", "Pluck", "Synth 1 y 2", "Violin", "Vocal Chops"] }
+    { id: "alma-mia", titulo: "ALMA MÍA", artista: "DENICHER POL", precio: 19.99, ytId: "4TulfAu8AeU", acorde: "Fa Mayor", tempo: "130 bpm", cantidadTracks: 17, pesoTrack: "192 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "orquestal", "piano", "strings"], stems: ["Arp Strings", "Arp", "Bass", "Bells", "Brass cinematic", "Click Track", "Drums Live", "EG AC", "EG", "Fx", "Guia", "Pad", "Piano", "Strings Bass", "Strings", "Violines 1 y 2"] },
+    { id: "cantaremos", titulo: "CANTAREMOS DE TU GRAN AMOR", artista: "BARAK / ONLY LORD", precio: 19.99, ytId: "QQS3hc00RK4", acorde: "Sol Menor", tempo: "142 bpm", cantidadTracks: 20, pesoTrack: "79.3 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "adoracion", "live", "brass"], stems: ["Arp 1 y 2", "Bass", "Brass", "Click Track", "Drop", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Lead 1 y 2", "Loop", "Pads", "Pluck", "Synth", "Synth Bass", "Vox 1 y 2"] },
+    { id: "en-los-montes", titulo: "EN LOS MONTES LEGADO", artista: "MARCOS WITT", precio: 19.99, ytId: "zGiTsZVtQ9A", acorde: "Re Menor", tempo: "116 bpm", cantidadTracks: 26, pesoTrack: "102 Mb", distribucion: "Empaquetado .ZIP", tags: ["clasico", "rock", "worship", "brass"], stems: ["Arp Bells", "Bass", "Clap", "Click Track", "Drop 1 y 2", "Drums Live", "Dubstep Drop", "EG 1, 2 y 3", "Fx", "Guia", "Metales", "Pads", "Percusion", "Pluck 1, 2 y 3", "Synth 1, 2 y 3", "Synth Bass 1 y 2", "Vox"] },
+    { id: "hay-libertad-remix", titulo: "HAY LIBERTAD REMIX", artista: "ART AGUILERA / ONLY LORD", precio: 13.99, ytId: "9h0NwcsWMNE", acorde: "Re Menor", tempo: "150 bpm", cantidadTracks: 22, pesoTrack: "67 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "edm", "electro", "dance"], stems: ["Arp", "Bass", "Click Track", "Coros", "Drums Live", "EG 1 y 2", "EG AC", "Fx", "Guia", "Keys", "Pad 1 y 2", "Lead 1 y 2", "Piano", "Pluck", "Synth", "Synth Bass", "Vox"] },
+    { id: "intro-lion", titulo: "INTRO LION", artista: "BRANDON LAKE", precio: 19.99, ytId: "NHieltD_310", acorde: "Re Menor", tempo: "134 bpm", cantidadTracks: 15, pesoTrack: "28 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "synth", "live"], stems: ["AC", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys 1, 2 y 3", "Loop y Fx", "Piano", "Synth Bass 1 y 2", "Vox"] },
+    { id: "intro-bautizados-en-fuego", titulo: "INTRO + BAUTIZADOS EN FUEGO", artista: "MONTE SANTO", precio: 19.99, ytId: "BQFtmlfKr0Y", acorde: "Re Mayor", tempo: "134 bpm", cantidadTracks: 15, pesoTrack: "22 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "monte santo", "live"], stems: ["Bass", "Click Track", "Drums", "EG 1, 2 y 3", "Guia", "Keys 1 y 2", "Loop y Fx", "Pad", "Percusion", "Piano", "Strings"] },
+    { id: "medley-ii", titulo: "MEDLEY II", artista: "AG MUSIC", precio: 35.99, ytId: "4iGNPJgOOIw", acorde: "Variable", tempo: "Variable", cantidadTracks: 20, pesoTrack: "171 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "ag music"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1, 2 y 3", "EG Amb", "EG Clean", "EG Mute", "Guia", "Keys", "Loop", "Organ", "Piano", "Pluck", "Strings", "Synth", "Voz"] },
+    { id: "medley-celebra-victorioso", titulo: "MEDLEY CELEBRA VICTORIOSO", artista: "BRIMMER / ONLY LORD", precio: 33.99, ytId: "R52eoZr_sWg", acorde: "Variable", tempo: "Variable", cantidadTracks: 23, pesoTrack: "232 Mb", tags: ["medley", "victorioso", "brimmer"], stems: ["Bass", "Brass", "Click Track", "Drums Live", "EG 1 - 6", "Fx", "Keys 1, 2, 3 y 4", "Guia", "Loop y Percusion", "Pad", "Piano", "Pluck", "Synth Lead", "Synth Bass", "Violin"] },
+    { id: "estoy-convencido", titulo: "ESTOY CONVENCIDO", artista: "AVERLY MORRILLO / WORSHIP BAND LIVE", precio: 13.99, ytId: "OscK7rdACjc", acorde: "Mi Mayor", tempo: "127 bpm · 6/4", cantidadTracks: 16, pesoTrack: "75 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "live", "averly morillo"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG", "EG AC", "Fx", "Keys", "Guia", "Pad 1 y 2", "Piano", "Strings", "Synth 1 y 2"] },
+    { id: "venga-tu-reino", titulo: "VENGA TU REINO", artista: "HILLSONG / ONLY LORD", precio: 13.99, ytId: "ipMtyBpOgSU", ytStart: 6, acorde: "Si Menor", tempo: "150 bpm", cantidadTracks: 15, pesoTrack: "75 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "hillsong", "live", "strings"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Keys", "Guia", "Piano", "Strings", "Synth Bass", "Voz", "Vox"] },
+    { id: "intro-nuestro-dios", titulo: "INTRO + NUESTRO DIOS", artista: "MARCO BARRIENTOS", precio: 19.99, ytId: "14eRH7z7lg4", ytStart: 69, acorde: "Sol Menor", tempo: "144 bpm", cantidadTracks: 17, pesoTrack: "105 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "marco barrientos"], stems: ["Arp 1 y 2", "Bass", "Bells", "Click Track", "Drums Live", "EG 1, 2 y 3", "Fx", "Guia", "Keys", "Loop", "Pad 1 y 2", "Synth Bass", "Synth"] },
+    { id: "salmos-133", titulo: "SALMOS 133 / SOBRENATURAL", artista: "NEW WINE", precio: 25.99, ytId: "b5d5j3CW6Vo", acorde: "Variable", tempo: "Variable", cantidadTracks: 17, pesoTrack: "96 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "medley", "brass", "live"], stems: ["AC", "Bass", "Brass", "Click Track", "Coros", "Drums Live", "EG", "Guiro", "Guia", "Keys 1 y 2", "Percusion", "Piano", "Sax", "Trompetas", "Voz"] },
+    { id: "padre-bueno", titulo: "PADRE BUENO", artista: "ALEX MARQUEZ", precio: 19.99, ytId: "jD81VUqcRBE", acorde: "Sol Mayor", tempo: "132 bpm", cantidadTracks: 17, pesoTrack: "200 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "alex marquez", "orquestal"], stems: ["Arp", "Bass", "Bells", "Cello", "Choir", "Click Track", "Drums Live", "EG", "EG AC", "EG Mute", "Guia", "Fx", "Keys", "Pad 1 y 2", "Piano", "Violines"] },
+    { id: "remolino", titulo: "REMOLINO", artista: "NEW WINE", precio: 19.99, ytId: "WLNGleSSh2M", acorde: "Sol Menor", tempo: "172 bpm", cantidadTracks: 14, pesoTrack: "56 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "jubilo", "brass", "live"], stems: ["Brass", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "EG AC", "Fx", "Guia", "Keys", "Lead", "Loop", "Pluck", "Strings"] },
+    { id: "salmos-99", titulo: "SALMOS 99", artista: "NEW WINE", precio: 19.99, ytId: "EiE_1wigCRU", acorde: "La Menor", tempo: "135 bpm", cantidadTracks: 11, pesoTrack: "52 Mb", tags: ["worship", "brass", "live", "piano"], stems: ["Brass", "Bass", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Lead", "Percusion", "Piano"] },
+    { id: "intro-tu-hijo-soy", titulo: "INTRO TU HIJO SOY", artista: "BARAK LIVE / DAVID NOLASCO", precio: 19.99, ytId: "RjpYd6R5msg", ytStart: 89, acorde: "Fa# Menor", tempo: "134 bpm", cantidadTracks: 26, pesoTrack: "162 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "barak", "live"], stems: ["Alto 1 y 2", "Arp 1 y 2", "BGVS 1 y 2", "Choir", "Click Track", "Drums Live", "EG 1, 2 y 3", "Guia", "Keys 1 - 4", "Organ", "Percusion", "Piano", "Synth Bass 1 y 2", "Synth Orq", "Tenor", "Vox Fx 1 y 2"] },
+    { id: "salvador", titulo: "SALVADOR", artista: "LA HORMIGA", precio: 9.99, ytId: "qTNHdnxHd-o", acorde: "Sol Menor", tempo: "118 bpm", cantidadTracks: 12, pesoTrack: "45 Mb", distribucion: "Empaquetado .ZIP", tags: ["rock", "worship", "organ", "live"], stems: ["Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Organ", "Fx", "Voz", "Loop"] },
+    { id: "lo-que-dios-dice", titulo: "LO QUE DIOS DICE QUE SOY", artista: "ADORACIÓN IGLESIA CRISTIANA", precio: 19.99, ytId: "w_LFCopstUk", acorde: "Fa# Mayor", tempo: "105 bpm", cantidadTracks: 12, pesoTrack: "61 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "soft", "strings", "piano"], stems: ["Arp", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Loop", "Piano", "Strings", "Voz"] },
+    { id: "con-poder", titulo: "CON PODER", artista: "BARAK LIVE / DAVID NOLASCO", precio: 9.99, ytId: "vVI-M39MZdw", ytStart: 35, acorde: "Si Menor", tempo: "75 bpm", cantidadTracks: 18, pesoTrack: "51 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "live", "rock", "pads"], stems: ["Bass", "Arp", "BGVS", "Click Track", "Drums Live", "EG 1 - 6", "Guia", "Fx", "Keys", "Piano", "Pad", "Voz"] },
+    { id: "hosanna-remix", titulo: "HOSANNA REMIX", artista: "MARCOS BARRIENTOS", precio: 9.99, ytId: "1HMqnlELzD0", acorde: "Si Menor", tempo: "146 bpm", cantidadTracks: 21, pesoTrack: "98 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "worship", "edm", "live"], stems: ["Bass", "Arp", "BGVS", "Click Track", "Drums Live", "EG 1 - 4", "Guia", "Fx", "Keys", "Loop", "Piano", "Pad 1 y 2", "Strings", "Synth 1 - 4", "Voz"] },
+    { id: "fiesta-en-el-desierto-remix", titulo: "FIESTA EN EL DESIERTO REMIX", artista: "MONTE SANTO / WORSHIP BAND LIVE / ARTURY PEPPER", precio: 13.99, ytId: "_LnW2izFevI", ytStart: 6, acorde: "Do# Menor", tempo: "125–140 bpm", cantidadTracks: 27, pesoTrack: "76 Mb", distribucion: "Empaquetado .ZIP", tags: ["remix", "worship", "monte santo", "live"], stems: ["Bass", "Bells", "Arp", "BGVS", "Click Track", "Choir 1 y 2", "Drums Live", "EG 1 - 5", "Guia", "Fx", "Keys 1 - 3", "Loop", "Piano", "Pad 1 y 2", "Strings", "Synth 1 - 4", "Voz"] },
+    { id: "intro-yeshua-hamashiaj", titulo: "INTRO + YESHUA HAMASHIAJ", artista: "MONTE SANTO EN CONCIERTO", precio: 19.99, ytId: "P6edqId1N48", acorde: "Mib Menor", tempo: "140 bpm", cantidadTracks: 15, pesoTrack: "83 Mb", distribucion: "Empaquetado .ZIP", sampleRate: "44.1 kHz", formatoAudio: "WAV (Linear PCM)", profundidadBits: "24-Bit Stereo", tags: ["intro", "worship", "live", "monte santo"], stems: ["AC", "Bass", "Choir", "Click Track", "Drums Live", "EG 1 - 4", "Guia", "Fx & Loop", "Keys 1 y 2", "Orq", "Piano"] },
+    { id: "medley-eres-fiel-ag", titulo: "MEDLEY ERES FIEL", artista: "AG MUSIC", precio: 35.99, ytId: "pp6rCjdzHGQ", acorde: "Variable", tempo: "Variable", cantidadTracks: 18, pesoTrack: "193 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "guitarras", "mix"], stems: ["Arp", "Bass", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Fx & Loop", "Keys 1 y 2", "Lead", "Pad", "Piano", "Synth Bass", "Vox", "Voz Guia"] },
+    { id: "mix-naciones", titulo: "MIX NACIONES", artista: "NEW WINE", precio: 19.99, ytId: "CdCnEwtuaTU", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "160 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "brass", "live"], stems: ["Arp", "Acordeon", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "EG AC", "Guia", "Pad", "Percussion", "Piano", "Sax", "Violin"] },
+    { id: "con-toda-mi-alma-comando-gaf", titulo: "CON TODA MI ALMA / CON TODA MI VIDA", artista: "COMANDO GAF", precio: 19.99, ytId: "a5aqL5txrP4", ytStart: 3, acorde: "Re menor", tempo: "155 bpm", cantidadTracks: 11, pesoTrack: "57 Mb", distribucion: "Empaquetado .ZIP", tags: ["comando gaf", "worship", "horns", "synth"], stems: ["Arp", "Bass", "Horns", "Click Track", "Drums Live", "EG 1", "EG 2", "Guia", "Fx & Drop", "Synth", "Synth bass"] },
+    { id: "bye-bye-pa-que-preguntan", titulo: "BYE BYE / PA'QUE PREGUNTAN", artista: "ALEX ZURDO", precio: 15.99, ytId: "aWsW8rvsOaA", ytStart: 90, acorde: "Variable", tempo: "95–97 bpm", cantidadTracks: 13, pesoTrack: "74 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "rap", "synth"], stems: ["Click Track", "Drums Live", "EG Sample", "Loop", "Guia", "Pad", "Pluck", "Piano", "Rodhes", "Synth Bass", "Synth Fx", "Synth Sample", "Voz Guia"] },
+    { id: "intro-25-anos-miel-san-marcos", titulo: "INTRO 25 AÑOS", artista: "MIEL SAN MARCOS", precio: 19.99, ytId: "a5tzxtVzXYU", acorde: "Re", tempo: "75 bpm", cantidadTracks: 14, pesoTrack: "31 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "miel san marcos"], stems: ["Acustic", "Arp", "Click Track", "Drums Live", "EG Amb", "EG", "Fx", "Guia", "Loop", "Pads", "Percusion", "Piano", "Strings", "Synth Bass"] },
+    { id: "no-cuenten-conmigo", titulo: "NO CUENTEN CONMIGO", artista: "ALEX ZURDO", precio: 14.99, ytId: "XVpZmQAFfzc", acorde: "F#m", tempo: "120 bpm", cantidadTracks: 18, pesoTrack: "66 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "worship"], stems: ["Acordeon", "Bass", "Brass", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Guitar Sample", "Loop", "Orchesta", "Percusion", "Piano", "Pad", "Percussion", "Pluck", "Synth Sample", "Synth Bass"] },
+    { id: "intro-vida-tu-me-das", titulo: "INTRO VIDA TÚ ME DAS", artista: "LAKEWOOD", precio: 25.99, ytId: "MMuJmgU8GlQ", ytStart: 3, acorde: "Bm", tempo: "Variable", cantidadTracks: 19, pesoTrack: "100 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "worship", "lakewood"], stems: ["Arp", "Bass", "Click Track", "Drums Live", "EG 1, 2 y Live", "Fx", "Guia", "Keys 1, 2 y 3", "Lead", "Piano", "Pad", "Pluck", "Synth Bass", "Vox y Vox Sample"] },
+    { id: "intro-lo-mio-no-pasa", titulo: "INTRO LO MÍO NO PASA", artista: "ALEX ZURDO", precio: 25.99, ytId: "wZHXz2-zb2c", acorde: "C#", tempo: "110 bpm", cantidadTracks: 21, pesoTrack: "87 Mb", distribucion: "Empaquetado .ZIP", tags: ["intro", "alex zurdo", "urbano"], stems: ["Acordeon", "Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guia", "Guitar Sample", "Hit Orq", "Keys 1 y 2", "Lead 1 y 2", "Piano Live", "Organ", "Pad", "Percussion", "Pluck", "Synth Bass", "Synth", "Vox Sample"] },
+    { id: "de-fiesta", titulo: "DE FIESTA", artista: "ALEX ZURDO", precio: 19.99, ytId: "80YtO7VCg60", acorde: "C", tempo: "140 bpm", cantidadTracks: 15, pesoTrack: "90 Mb", distribucion: "Empaquetado .ZIP", tags: ["alex zurdo", "urbano", "fiesta", "synth"], stems: ["AC", "Bass", "Acordeon", "Arp", "Brass", "Click Track", "Drums Live", "EG", "Fx", "Guia", "Lead", "Loop", "Pad", "Piano", "Synth"] },
+    { id: "cantos-de-liberacion-en-unidad", titulo: "CANTOS DE LIBERACIÓN & EN UNIDAD", artista: "GENESIS CAMPOS", precio: 25.99, ytId: "1h9VhrDV7FQ", acorde: "Cm", tempo: "155 bpm", cantidadTracks: 15, pesoTrack: "104 Mb", distribucion: "Empaquetado .ZIP", tags: ["worship", "genesis campos", "medley"], stems: ["Acordeon", "AC", "Bass Live", "Bells", "Click Track", "Drums Live", "EG 1 y 2", "Fx", "Guia", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines", "Sinfonia"] },
+    { id: "medley-danza-de-amor", titulo: "MEDLEY DANZA DE AMOR", artista: "CCINT", precio: 9.99, ytId: "oKJWZWpypQw", acorde: "Variable", tempo: "Variable", cantidadTracks: 13, pesoTrack: "166 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "worship", "ccint"], stems: ["Bass Live", "Click Track", "Drums Live", "EG", "Organ", "Guia", "Piano", "Percussion", "Seccion Metales", "Seccion Violines"] },
+    { id: "mix-genesis-campos", titulo: "MIX GENESIS CAMPOS", artista: "GENESIS CAMPOS", precio: 19.99, ytId: "p9QhzFX-FgE", acorde: "Variable", tempo: "Variable", cantidadTracks: 15, pesoTrack: "204 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "genesis campos", "worship"], stems: ["Acordeon", "AC", "Bass Live", "Click Track", "Drums Live", "EG 1 y 2", "Guia", "Keys", "Mandolin", "Piano Live", "Pad", "Percussion", "Seccion Metales", "Seccion Violines"] },
+    { id: "medley-madiel-lara", titulo: "MEDLEY MADIEL LARA", artista: "MADIEL LARA DRUMCAM", precio: 59.99, ytId: "L1XCWXd6a-s", acorde: "Variable", tempo: "Variable", cantidadTracks: 17, pesoTrack: "140 Mb", distribucion: "Empaquetado .ZIP", tags: ["medley", "madiel lara", "drumcam"], stems: ["Bass Live", "Bells", "Click Track", "Drums Live", "Fx", "Guitar Live", "Guia", "Hit Orq", "Keys 1 y 2", "Loop", "Pad", "Pluck", "Synth 1 y 2", "Violin", "Vocal Chops"] }
 ];
 
 // Conteos públicos consultados en YouTube el 2026-12-04; null indica que no se pudo obtener un conteo.
@@ -612,7 +612,13 @@ function eliminarDelCarrito(id) {
 
 function obtenerOpcionPago() {
     const opcion = document.querySelector('input[name="payment-option"]:checked');
-    return opcion ? opcion.value : "gumroad";
+    return opcion ? opcion.value : "other";
+}
+
+function construirUrlSolicitudEnlacePago(fecha = new Date()) {
+    const mensaje = construirResumenCarritoWhatsApp("", fecha, true);
+    if (!mensaje) return "";
+    return `https://wa.me/${MI_TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
 function obtenerMetodoPagoSeleccionado() {
@@ -629,13 +635,17 @@ function obtenerNombreMetodoPago(metodo) {
     return "Por coordinar";
 }
 
-function construirResumenCarritoWhatsApp(metodo, fecha = new Date()) {
+function construirResumenCarritoWhatsApp(metodo, fecha = new Date(), solicitarEnlacePago = false) {
     const carrito = obtenerCarrito();
     if (carrito.length === 0) return "";
     const totales = calcularTotalesCarrito(carrito, true, fecha);
-    const resumenDescuento = totales.descuento > 0
-        ? `Descuento Black Friday (30%): -${formatearPrecioCheckout(totales.descuento)}`
-        : `Descuento de oferta (no aplicable en esta fecha): -${formatearPrecioCheckout(totales.descuento)}`;
+    const lineasPrecios = [
+        `Subtotal: ${formatearPrecioCheckout(totales.subtotal)}`,
+        totales.descuento > 0
+            ? `Descuento Black Friday (30%): -${formatearPrecioCheckout(totales.descuento)}`
+            : null,
+        `Total a pagar: ${formatearPrecioCheckout(totales.total)}`
+    ].filter(linea => linea !== null);
     const lineasProductos = carrito.map(item => {
         const track = LIBRERIA_MULTITRACKS.find(t => t.id === item.id);
         const cantidad = obtenerCantidadItem(item);
@@ -643,20 +653,34 @@ function construirResumenCarritoWhatsApp(metodo, fecha = new Date()) {
             ? `  - *${track.titulo}* × ${cantidad} — ${formatearPrecioProductoParaMensaje(track.precio, fecha, cantidad)}`
             : "  - *Producto no disponible*";
     });
-    return `Hola, *ONLY LORD*.\nSolicito confirmación de disponibilidad para el siguiente pedido:\n\n` +
-        `*📋 PAGO*\n• Método de pago: ${obtenerNombreMetodoPago(metodo)}\n\n` +
-        `*🛒 RESUMEN DE LA COMPRA*\n• Producto:\n${lineasProductos.join("\n")}\n` +
-        `• Precio:\n  Subtotal: ${formatearPrecioCheckout(totales.subtotal)}\n  ${resumenDescuento}\n  Total a pagar: ${formatearPrecioCheckout(totales.total)}\n\n` +
-        `*💳 COMPROBANTE DE PAGO*\nManda tu comprobante de pago al WhatsApp.\n\nGracias.`;
+    const introduccion = solicitarEnlacePago
+        ? `Estimado equipo de ONLY LORD:\n\nQuedo atento al envío del enlace de pago para completar esta compra con tarjeta o PayPal.\n\n`
+        : `Hola, *ONLY LORD*.\nSolicito confirmación de disponibilidad para el siguiente pedido:\n\n*📋 PAGO*\n• Método de pago: ${obtenerNombreMetodoPago(metodo)}\n\n`;
+    const cierre = solicitarEnlacePago
+        ? `\nMuchas gracias por su atención.`
+        : `\n*💳 COMPROBANTE DE PAGO*\nManda tu comprobante de pago al WhatsApp.\n\nGracias.`;
+    const encabezadoResumen = solicitarEnlacePago
+        ? "*RESUMEN DE MI PEDIDO*"
+        : "*🛒 RESUMEN DE LA COMPRA*";
+    const etiquetaProductos = solicitarEnlacePago ? "Productos" : "Producto";
+    const etiquetaPrecios = solicitarEnlacePago ? "Totales" : "Precio";
+    return introduccion +
+        `${encabezadoResumen}\n• ${etiquetaProductos}:\n${lineasProductos.join("\n")}\n` +
+        `• ${etiquetaPrecios}:\n  ${lineasPrecios.join("\n  ")}\n\n` +
+        cierre;
 }
 
 function actualizarResumenSolicitudManual() {
     const opcion = obtenerOpcionPago();
     const metodo = obtenerMetodoPagoSeleccionado();
     const carrito = obtenerCarrito();
-    const gumroadPanel = document.getElementById("gumroad-payment-panel");
+    const fechaPrecios = new Date();
+    const cardPaymentPanel = document.getElementById("card-payment-panel");
+    const cardPaymentLink = document.getElementById("card-payment-whatsapp-link");
+    if (cardPaymentPanel) cardPaymentPanel.style.display = opcion === "card-paypal" && carrito.length > 0 ? "block" : "none";
+    if (cardPaymentLink) cardPaymentLink.href = construirUrlSolicitudEnlacePago(fechaPrecios);
+
     const otherPanel = document.getElementById("other-payment-panel");
-    if (gumroadPanel) gumroadPanel.style.display = opcion === "gumroad" ? "block" : "none";
     if (otherPanel) otherPanel.style.display = opcion === "other" ? "block" : "none";
 
     const paymentMethodPanel = document.getElementById("payment-method-panel");
@@ -674,7 +698,6 @@ function actualizarResumenSolicitudManual() {
     const resumen = document.getElementById("manual-payment-summary");
     if (resumen) resumen.style.display = opcion === "other" && carrito.length > 0 ? "block" : "none";
 
-    const fechaPrecios = new Date();
     const totales = calcularTotalesCarrito(carrito, true, fechaPrecios);
     const lista = document.getElementById("manual-summary-products");
     if (lista) {
@@ -735,42 +758,9 @@ async function copiarDireccionUsdtAlPortapapeles() {
     }
 }
 
-function renderizarOpcionesPagoGumroad(carrito) {
-    const contenedor = document.getElementById("cart-gumroad-payments");
-    if (!contenedor) return;
-    contenedor.replaceChildren();
-
-    const fechaPrecios = new Date();
-    carrito.forEach(item => {
-        const track = LIBRERIA_MULTITRACKS.find(producto => producto.id === item.id);
-        if (!track || !track.gumroadUrl) return;
-
-        const fila = document.createElement("div");
-        fila.className = "cart-gumroad-item";
-        const nombre = document.createElement("span");
-        nombre.append(`${track.titulo} × ${obtenerCantidadItem(item)} — `);
-        añadirPrecioProducto(nombre, track.precio, fechaPrecios, formatearPrecioCheckout);
-        const enlace = document.createElement("a");
-        enlace.className = "button small";
-        enlace.target = "_blank";
-        enlace.rel = "noopener noreferrer";
-        if (obtenerPrecioPromocional(track.precio, fechaPrecios) < track.precio) {
-            enlace.href = track.gumroadUrl;
-            enlace.textContent = "COMPRAR AHORA";
-            enlace.setAttribute("aria-label", `Solicitar pago con descuento de ${track.titulo} en Gumroad`);
-        } else {
-            enlace.href = track.gumroadUrl;
-            enlace.textContent = "COMPRAR AHORA";
-            enlace.setAttribute("aria-label", `Abrir pago de ${track.titulo} en Gumroad`);
-        }
-        fila.append(nombre, enlace);
-        contenedor.appendChild(fila);
-    });
-}
 function renderizarPaginaCarrito() {
     const contenedorLista = document.getElementById("lista-carrito-productos");
     const carrito = obtenerCarrito();
-    renderizarOpcionesPagoGumroad(carrito);
 
     if (!contenedorLista) return;
     contenedorLista.innerHTML = "";

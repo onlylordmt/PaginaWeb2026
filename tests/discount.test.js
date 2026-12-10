@@ -10,6 +10,7 @@ const detailHtml = fs.readFileSync(path.join(__dirname, "..", "track-details.htm
 
 const storage = new Map();
 const elementos = new Map();
+let opcionPagoSeleccionada = "other";
 function crearElemento() {
     return {
         children: [],
@@ -39,7 +40,7 @@ const context = {
     document: {
         addEventListener: () => {},
         querySelectorAll: () => [],
-        querySelector: selector => selector === 'input[name="payment-option"]:checked' ? { value: "other" } : null,
+        querySelector: selector => selector === 'input[name="payment-option"]:checked' ? { value: opcionPagoSeleccionada } : null,
         getElementById: id => elementos.get(id) || null,
         createElement: () => crearElemento(),
         createTextNode: text => ({ textContent: text }),
@@ -67,7 +68,9 @@ assert(deFiesta.cantidadTracks, 15, "Cantidad corregida de tracks de DE FIESTA")
 assert(deFiesta.pesoTrack, "90 Mb", "Peso por track de DE FIESTA");
 assert(deFiesta.distribucion, "Empaquetado .ZIP", "Formato de DE FIESTA");
 assert(deFiesta.ytId, "80YtO7VCg60", "Video de YouTube de DE FIESTA");
-assert(deFiesta.gumroadUrl, "https://beltsasar.gumroad.com/l/defiestaLord?wanted=true", "Compra Gumroad de DE FIESTA");
+assert(deFiesta.gumroadUrl, undefined, "DE FIESTA no conserva enlace de pago directo");
+assert(context.LIBRERIA_MULTITRACKS.every(track => !track.gumroadUrl), true,
+    "Ningún producto conserva una opción de pago Gumroad");
 assert(JSON.stringify(deFiesta.stems), JSON.stringify([
     "AC", "Bass", "Acordeon", "Arp", "Brass", "Click Track", "Drums Live", "EG",
     "Fx", "Guia", "Lead", "Loop", "Pad", "Piano", "Synth"
@@ -80,6 +83,16 @@ assert(context.esPromocionBlackFridayActiva(fechaActiva), true, "Promoción inic
 assert(context.esPromocionBlackFridayActiva(fechaInactiva), false, "Promoción termina después del 7 dic");
 assert(cartHtml.includes("<strong>PAGAR CON OTRO MÉTODO</strong></span></label>"), true,
     "Opción de pago alternativo muestra solo el título");
+assert(cartHtml.includes('value="card-paypal" checked'), true, "Tarjeta/PayPal es la opción inicial");
+assert(cartHtml.includes('id="card-payment-whatsapp-link" class="button small cart-card-payment-button"'), true,
+    "La opción de tarjeta/PayPal conserva el botón de compra");
+assert(cartHtml.includes(">COMPRAR AHORA</a>"), true, "El botón conserva su etiqueta previa");
+assert(cartHtml.includes('target="_blank" rel="noopener noreferrer"'), true,
+    "El botón abre WhatsApp en una pestaña protegida");
+assert(cartHtml.includes("#8f1830") && cartHtml.includes("#e6bd62") && cartHtml.includes("#14532d"), true,
+    "El botón conserva el diseño visual rojo, dorado y verde anterior");
+assert(cartHtml.includes('value="gumroad"'), false, "No hay selección de pago directo Gumroad");
+assert(cartHtml.includes("cart-gumroad-payments"), false, "No se genera un listado de checkouts Gumroad");
 assert(cartHtml.includes("<small>30% DE DESCUENTO</small>"), false, "Opción de pago no muestra badge de descuento");
 assert(cartHtml.includes('<span>Descuento de oferta</span>'), false, "Resumen manual no muestra renglón de descuento");
 assert(cartHtml.includes('<span>Subtotal</span>'), true, "Resumen manual conserva el subtotal");
@@ -151,15 +164,15 @@ assert(totales.total, 13.99, "Precio fuera de vigencia");
 function textoCompleto(nodo) {
     return (nodo.textContent || "") + (nodo.children || []).map(textoCompleto).join("");
 }
-["gumroad-payment-panel", "other-payment-panel", "payment-method-panel", "manual-payment-summary",
+["other-payment-panel", "payment-method-panel", "manual-payment-summary",
     "manual-summary-products", "manual-summary-method", "manual-summary-subtotal",
-    "manual-summary-total", "bolivia-zero-fee"].forEach(id => {
+    "manual-summary-total", "bolivia-zero-fee", "card-payment-panel",
+    "card-payment-whatsapp-link"].forEach(id => {
     elementos.set(id, crearElemento());
 });
 elementos.set("cart-payment-method", crearElemento());
 elementos.get("cart-payment-method").value = "";
 storage.set("onlylord_cart", JSON.stringify([{ id: "alma-mia", cantidad: 2 }]));
-elementos.set("cart-gumroad-payments", crearElemento());
 
 const NativeDate = Date;
 class FechaFija extends NativeDate {
@@ -169,28 +182,6 @@ class FechaFija extends NativeDate {
     }
 }
 context.Date = FechaFija;
-context.renderizarOpcionesPagoGumroad([{ id: "salvador", cantidad: 2 }]);
-let enlacePago = elementos.get("cart-gumroad-payments").children[0].children[1];
-const productoDoce = context.LIBRERIA_MULTITRACKS.find(track => track.id === "salvador");
-assert(enlacePago.href, productoDoce.gumroadUrl, "Producto barato en oferta redirige a su checkout Gumroad configurado");
-assert(enlacePago.textContent, "COMPRAR AHORA", "El botón Gumroad muestra el texto solicitado exactamente");
-assert(enlacePago.getAttribute("aria-label"), "Solicitar pago con descuento de SALVADOR en Gumroad",
-    "La etiqueta accesible indica checkout Gumroad");
-const productosConPagoGumroad = ["alma-mia", "hay-libertad-remix"];
-context.renderizarOpcionesPagoGumroad(productosConPagoGumroad.map(id => ({ id, cantidad: 1 })));
-productosConPagoGumroad.forEach((id, indice) => {
-    const producto = context.LIBRERIA_MULTITRACKS.find(track => track.id === id);
-    const enlace = elementos.get("cart-gumroad-payments").children[indice].children[1];
-    assert(enlace.href, producto.gumroadUrl, `El enlace de descuento de ${id} conserva su destino Gumroad`);
-    assert(enlace.textContent, "COMPRAR AHORA", `El botón Gumroad de ${id} usa el texto solicitado exactamente`);
-    assert(enlace.href.includes("wa.me/"), false, `El enlace de descuento de ${id} no abre WhatsApp`);
-});
-const precioSalvador = productoDoce.precio;
-productoDoce.precio = 12;
-context.renderizarOpcionesPagoGumroad([{ id: "salvador", cantidad: 1 }]);
-enlacePago = elementos.get("cart-gumroad-payments").children[0].children[1];
-assert(enlacePago.href, productoDoce.gumroadUrl, "Producto de $12 en oferta conserva su URL Gumroad configurada");
-productoDoce.precio = precioSalvador;
 context.actualizarResumenSolicitudManual();
 assert(elementos.get("manual-summary-method").textContent, "Por coordinar", "Método manual sin seleccionar");
 assert(elementos.get("manual-summary-subtotal").textContent, "$39.98 USD", "Subtotal del resumen manual");
@@ -205,9 +196,6 @@ class FechaFueraVigencia extends NativeDate {
     }
 }
 context.Date = FechaFueraVigencia;
-context.renderizarOpcionesPagoGumroad([{ id: "salvador", cantidad: 1 }]);
-enlacePago = elementos.get("cart-gumroad-payments").children[0].children[1];
-assert(enlacePago.href, productoDoce.gumroadUrl, "Fuera de oferta conserva el checkout habitual de Gumroad");
 context.actualizarResumenSolicitudManual();
 assert(elementos.get("manual-summary-total").textContent, "$39.98 USD", "Total manual original fuera de vigencia");
 context.Date = NativeDate;
@@ -218,5 +206,42 @@ assert(mensajeWhatsApp.includes("× 2 — ~$39.98 USD~ ($27.98 USD)"), true, "L�
 assert(mensajeWhatsApp.includes("Descuento Black Friday (30%): -$12.00 USD"), true,
     "Mensaje conserva el importe de descuento del resumen");
 assert(mensajeWhatsApp.includes("Total a pagar: $27.98 USD"), true, "Mensaje usa el total del resumen");
+
+const mensajeEnlacePago = context.construirResumenCarritoWhatsApp("", fechaActiva, true);
+assert(mensajeEnlacePago.startsWith("Estimado equipo de ONLY LORD:"), true,
+    "La solicitud de enlace inicia con un saludo formal");
+assert(mensajeEnlacePago.includes("Quedo atento al envío del enlace de pago para completar esta compra con tarjeta o PayPal."), true,
+    "La solicitud pide formalmente el enlace para tarjeta o PayPal");
+assert(mensajeEnlacePago.indexOf("enlace de pago para completar") < mensajeEnlacePago.indexOf("RESUMEN DE MI PEDIDO"), true,
+    "La solicitud precede al resumen de compra");
+assert(mensajeEnlacePago.includes("• Productos:"), true, "El resumen de enlace enumera los productos");
+assert(mensajeEnlacePago.includes("• Totales:"), true, "El resumen de enlace incluye el detalle de totales");
+assert(mensajeEnlacePago.includes("ALMA MÍA × 2 — ~$39.98 USD~ ($27.98 USD)"), true,
+    "El enlace incluye nombre, cantidad y precio dinámico con promoción");
+assert(mensajeEnlacePago.includes("Total a pagar: $27.98 USD"), true,
+    "El enlace incluye el total calculado con la lógica existente");
+const mensajeEnlaceSinOferta = context.construirResumenCarritoWhatsApp("", fechaInactiva, true);
+assert(mensajeEnlaceSinOferta.includes("Descuento de oferta (no aplicable en esta fecha)"), false,
+    "El resumen sin promoción no incluye una línea de descuento confusa");
+assert(mensajeEnlaceSinOferta.includes("Total a pagar: $39.98 USD"), true,
+    "El resumen sin promoción conserva el total normal");
+const urlEnlacePago = context.construirUrlSolicitudEnlacePago(fechaActiva);
+assert(urlEnlacePago.startsWith("https://wa.me/59162276138?text="), true,
+    "La URL del botón abre el WhatsApp Business existente");
+assert(decodeURIComponent(urlEnlacePago.split("?text=")[1]), mensajeEnlacePago,
+    "La URL codifica la solicitud formal y el resumen completo");
+opcionPagoSeleccionada = "card-paypal";
+context.Date = FechaFija;
+context.actualizarResumenSolicitudManual();
+assert(elementos.get("card-payment-panel").style.display, "block",
+    "El botón de enlace se muestra al seleccionar tarjeta o PayPal");
+assert(elementos.get("card-payment-whatsapp-link").href, context.construirUrlSolicitudEnlacePago(),
+    "El href del botón se actualiza con el resumen actual del carrito");
+assert(elementos.get("other-payment-panel").style.display, "none",
+    "Los controles de otros métodos se ocultan al seleccionar tarjeta o PayPal");
+opcionPagoSeleccionada = "other";
+context.actualizarResumenSolicitudManual();
+assert(elementos.get("card-payment-panel").style.display, "none",
+    "El panel de tarjeta/PayPal se oculta al elegir otro método");
 
 console.log("Comprobaciones focalizadas de descuento y checkout: OK");

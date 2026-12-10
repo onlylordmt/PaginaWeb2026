@@ -130,75 +130,14 @@
 
             .payment-options-section { margin: 1.5em 0 2em; padding: 1.5em; border: solid 1px rgba(0,242,254,.18); border-radius: 6px; background: rgba(0,242,254,.035); }
             .payment-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1em; margin: 1em 0; }
-            .payment-choice-card { display: flex !important; align-items: flex-start; gap: .8em; padding: 1em; border: 1px solid rgba(255,255,255,.12); border-radius: 5px; cursor: pointer; margin: 0 !important; }
+            .payment-choice-card { display: flex !important; align-items: center; gap: .8em; padding: 1em; border: 1px solid rgba(255,255,255,.12); border-radius: 5px; cursor: pointer; margin: 0 !important; color: #fff; text-decoration: none; }
             .payment-choice-card:has(input:checked) { border-color: var(--onlylord-accent); background: rgba(0,242,254,.08); }
             .payment-choice-card input { width: 1.15em !important; height: 1.15em !important; margin: .15em 0 0 !important; }
             .payment-choice-card span { display: flex; flex-direction: column; }
             .payment-choice-card small { margin-top: .35em; color: rgba(255,255,255,.65); }
+            .payment-choice-card:focus-visible { outline: 2px solid var(--onlylord-accent); outline-offset: 3px; }
             .payment-option-panel { margin-top: 1.2em; }
-			.cart-promo-notice {
-				margin: 1.5em 0;
-				padding: 1em 1.2em;
-				border: 1px solid rgba(255, 209, 102, 0.55);
-				border-left: 4px solid #ffd166;
-				border-radius: 5px;
-				background: rgba(255, 209, 102, 0.08);
-				color: #ffd166;
-				font-weight: 800;
-				letter-spacing: 0.03em;
-			}
-			.cart-item-price { text-align: right; font-weight: 700; color: var(--onlylord-accent); }
-            .bolivia-payment-highlight { display: block; margin: 1em 0; padding: .75em 1em; text-align: center; border: 1px solid #00f2fe; border-radius: 5px; background: rgba(0,242,254,.1); color: #fff !important; font-weight: 800; }
-            .payment-proof-note { margin: 1.2em 0; padding: .8em 1em; border-left: 3px solid #25D366; background: rgba(37,211,102,.08); }
-
-            #gumroad-payment-panel {
-                position: relative;
-                margin-top: 1.2em;
-                padding: 2em 1.5em 1.5em;
-                border: solid 2px rgba(230, 189, 98, 0.72);
-                border-radius: 8px;
-                background:
-                    linear-gradient(135deg, rgba(143, 24, 48, 0.16), transparent 38%),
-                    linear-gradient(315deg, rgba(20, 83, 45, 0.18), transparent 42%),
-                    rgba(0, 0, 0, 0.16);
-                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-            }
-            #gumroad-payment-panel::before {
-                content: "🎄";
-                position: absolute;
-                top: -0.72em;
-                right: 1.2em;
-                padding: 0 .25em;
-                font-size: 1.35em;
-                line-height: 1;
-                filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-            }
-            #gumroad-payment-panel::after {
-                content: "✦  ✦";
-                position: absolute;
-                top: .55em;
-                left: 1.15em;
-                color: #e6bd62;
-                font-size: .75em;
-                letter-spacing: .45em;
-                text-shadow: 0 0 8px rgba(230, 189, 98, 0.7);
-            }
-            .gumroad-payment-options > p { font-size: 0.9em; }
-            .cart-gumroad-item {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 1em;
-                min-height: 5.5em;
-                padding: 1.25em 1em;
-                border: solid 1px rgba(230, 189, 98, 0.22);
-                border-radius: 5px;
-                background: rgba(255, 255, 255, 0.025);
-            }
-            .cart-gumroad-item + .cart-gumroad-item { margin-top: .85em; }
-            .cart-gumroad-item > span { color: #fff; font-weight: 600; }
-            .cart-gumroad-item .button { flex: 0 0 auto; }
-            .cart-gumroad-item a.button.small {
+            #card-payment-panel a.cart-card-payment-button {
                 max-width: 100%;
                 height: auto;
                 min-height: 4.25em;
@@ -213,18 +152,32 @@
                 white-space: normal;
                 transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
             }
-            .cart-gumroad-item a.button.small:hover {
+            #card-payment-panel a.cart-card-payment-button:hover {
                 background: #14532d;
                 box-shadow: inset 0 0 0 2px #f0cc75, 0 5px 14px rgba(0,0,0,.36);
             }
-            .cart-gumroad-item a.button.small:active {
+            #card-payment-panel a.cart-card-payment-button:active {
                 background: #103f24;
                 transform: translateY(1px);
             }
-            .cart-gumroad-item a.button.small:focus-visible {
+            #card-payment-panel a.cart-card-payment-button:focus-visible {
                 outline: 3px solid #ffd166;
                 outline-offset: 3px;
             }
+			.cart-promo-notice {
+				margin: 1.5em 0;
+				padding: 1em 1.2em;
+				border: 1px solid rgba(255, 209, 102, 0.55);
+				border-left: 4px solid #ffd166;
+				border-radius: 5px;
+				background: rgba(255, 209, 102, 0.08);
+				color: #ffd166;
+				font-weight: 800;
+				letter-spacing: 0.03em;
+			}
+			.cart-item-price { text-align: right; font-weight: 700; color: var(--onlylord-accent); }
+            .bolivia-payment-highlight { display: block; margin: 1em 0; padding: .75em 1em; text-align: center; border: 1px solid #00f2fe; border-radius: 5px; background: rgba(0,242,254,.1); color: #fff !important; font-weight: 800; }
+            .payment-proof-note { margin: 1.2em 0; padding: .8em 1em; border-left: 3px solid #25D366; background: rgba(37,211,102,.08); }
 
             #payment-country-status {
 				margin: 0.8em 0 0 0;
@@ -454,10 +407,8 @@
 			}
 
 			@media screen and (max-width: 736px) {
-				.cart-gumroad-item { align-items: flex-start; flex-direction: column; }
-				.cart-gumroad-item a.button.small { width: 100%; }
-				#gumroad-payment-panel { padding: 1.8em 1em 1em; }
 				.payment-choice-grid { grid-template-columns: 1fr; }
+                #card-payment-panel a.cart-card-payment-button { width: 100%; }
 				.cart-item-price { min-width: 8em; }
 				#payment-method-panel {
 					padding: 2.4em 1em 1.2em;
@@ -543,14 +494,15 @@
 										</table>
 									</div>
 
-									                                    <section class="payment-options-section" aria-labelledby="payment-options-heading">
+                                    <section class="payment-options-section" aria-labelledby="payment-options-heading">
                                         <h3 class="major" id="payment-options-heading">Elige tu método de pago</h3>
                                         <div class="payment-choice-grid">
-                                            <label class="payment-choice-card"><input type="radio" name="payment-option" value="gumroad" checked /><span><strong>Pagar con Tarjeta / PayPal</strong></span></label>
+                                            <label class="payment-choice-card"><input type="radio" name="payment-option" value="card-paypal" checked /><span><strong>Pagar con Tarjeta / PayPal</strong></span></label>
                                             <label class="payment-choice-card"><input type="radio" name="payment-option" value="other" /><span><strong>PAGAR CON OTRO MÉTODO</strong></span></label>
                                         </div>
-                                        <div id="gumroad-payment-panel" class="payment-option-panel">
-                                            <div id="cart-gumroad-payments" class="cart-gumroad-payments"></div>
+                                        <div id="card-payment-panel" class="payment-option-panel" style="display:none;">
+                                            <p>Solicita por WhatsApp Business el enlace para pagar con tarjeta o PayPal.</p>
+                                            <a id="card-payment-whatsapp-link" class="button small cart-card-payment-button" href="#" target="_blank" rel="noopener noreferrer">COMPRAR AHORA</a>
                                         </div>
                                         <div id="other-payment-panel" class="payment-option-panel" style="display:none;">
                                             <div class="field"><label for="cart-payment-method">Método de pago</label><div class="input-icon-wrapper"><select id="cart-payment-method"><option value="" selected disabled>Elige un método de pago</option><option value="airtm">AIRTM</option><option value="takenos">TAKENOS</option><option value="usdt">USDT</option><option value="bolivia">QR Bolivia</option></select><i class="fas fa-credit-card" aria-hidden="true"></i></div></div>
